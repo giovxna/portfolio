@@ -23,7 +23,7 @@ function ExpItem({ item, defaultOpen }) {
         aria-expanded={open}
         aria-controls={panelId}
         className={`w-full text-left grid grid-cols-1 md:grid-cols-[180px_1.4fr_1fr] gap-2 md:gap-6 px-3 sm:px-4 py-6 md:py-7 rounded-xl transition-colors duration-500 ${
-          open ? 'bg-brand-mist' : 'hover:bg-brand-mist'
+          open ? 'bg-brand-lilac' : 'hover:bg-brand-lilac'
         }`}
       >
         <div className="text-sm">
@@ -34,7 +34,7 @@ function ExpItem({ item, defaultOpen }) {
           <span className="text-sm text-text-light">{item.duration}</span>
         </div>
 
-        <div className="text-brand-cherry font-bold tracking-[-0.03em] text-[1.3rem] md:text-2xl leading-tight self-center">
+        <div className="text-brand-violet font-bold tracking-[-0.03em] text-[1.3rem] md:text-2xl leading-tight self-center">
           {item.company}
         </div>
 
@@ -43,7 +43,7 @@ function ExpItem({ item, defaultOpen }) {
           <span
             className={`w-7 h-7 rounded-full border flex items-center justify-center flex-shrink-0 transition-[transform,background-color,border-color,color] duration-500 ease-smooth ${
               open
-                ? 'rotate-180 bg-brand-cherry border-brand-cherry text-white'
+                ? 'rotate-180 bg-brand-violet border-brand-violet text-white'
                 : 'border-text-light text-text-main'
             }`}
           >
@@ -73,7 +73,7 @@ function ExpItem({ item, defaultOpen }) {
                     className="flex items-baseline gap-3 text-[0.95rem] text-text-light leading-relaxed max-w-[70ch]"
                   >
                     <span className="text-text-main">
-                      <span className="block w-1.5 h-1.5 rounded-full bg-brand-cherry -translate-y-0.5" />
+                      <span className="block w-1.5 h-1.5 rounded-full bg-brand-mandarin -translate-y-0.5" />
                     </span>
                     {bullet}
                   </li>

@@ -31,7 +31,7 @@ function Showcase() {
           animate={{ x: '0%', rotate }}
           transition={{ type: 'spring', duration: 1.3, bounce: 0.15, delay: 0.15 }}
           whileHover={{ y: -10, transition: { duration: 0.5, ease: easeOut } }}
-          className={`absolute w-[40%] aspect-square rounded-[24px] overflow-hidden border-4 border-brand-paper shadow-[0_10px_30px_rgba(58,15,38,0.18)] ${className}`}
+          className={`absolute w-[40%] aspect-square rounded-[24px] overflow-hidden border-4 border-brand-paper shadow-[0_10px_30px_rgba(33,21,79,0.18)] ${className}`}
         >
           <ProjectCover id={id} />
         </motion.div>

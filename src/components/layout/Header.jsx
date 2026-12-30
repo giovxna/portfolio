@@ -49,7 +49,7 @@ export default function Header() {
   const navLinkClass = ({ isActive }) =>
     `relative text-sm transition-colors duration-500 ${
       isActive
-        ? 'font-semibold text-brand-cherry'
+        ? 'font-semibold text-brand-violet'
         : 'font-medium text-text-light hover:text-text-main'
     }`
 
@@ -63,7 +63,7 @@ export default function Header() {
       <div className="max-w-[1080px] mx-auto px-5 sm:px-6 flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr]">
         <Link
           to="/"
-          className="font-bold tracking-tight text-xl sm:text-[1.4rem] leading-none text-brand-cherry md:justify-self-start"
+          className="font-bold tracking-tight text-xl sm:text-[1.4rem] leading-none text-brand-violet md:justify-self-start"
         >
           Giovana.
         </Link>
@@ -82,7 +82,7 @@ export default function Header() {
             <span
               aria-hidden="true"
               style={{ width: underline.width, transform: `translateX(${underline.left}px)` }}
-              className="absolute -bottom-1.5 left-0 h-[2px] rounded-full bg-brand-cherry transition-[transform,width] duration-500 ease-smooth"
+              className="absolute -bottom-1.5 left-0 h-[2px] rounded-full bg-brand-violet transition-[transform,width] duration-500 ease-smooth"
             />
           )}
         </nav>
@@ -105,17 +105,17 @@ export default function Header() {
           className="md:hidden -mr-2 w-11 h-11 flex flex-col items-center justify-center gap-[5px]"
         >
           <span
-            className={`block h-[2px] w-6 bg-brand-cherry transition-transform duration-500 ${
+            className={`block h-[2px] w-6 bg-brand-violet transition-transform duration-500 ${
               menuOpen ? 'translate-y-[7px] rotate-45' : ''
             }`}
           />
           <span
-            className={`block h-[2px] w-6 bg-brand-cherry transition-opacity duration-500 ${
+            className={`block h-[2px] w-6 bg-brand-violet transition-opacity duration-500 ${
               menuOpen ? 'opacity-0' : ''
             }`}
           />
           <span
-            className={`block h-[2px] w-6 bg-brand-cherry transition-transform duration-500 ${
+            className={`block h-[2px] w-6 bg-brand-violet transition-transform duration-500 ${
               menuOpen ? '-translate-y-[7px] -rotate-45' : ''
             }`}
           />

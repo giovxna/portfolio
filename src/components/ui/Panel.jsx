@@ -2,11 +2,11 @@ const tones = {
   // sem fundo: o branco da página aparece
   paper: 'text-text-main',
   lime: 'bg-brand-lime text-text-main',
-  cherry: 'bg-brand-cherry text-brand-paper',
+  violet: 'bg-brand-violet text-brand-paper',
 }
 
 /**
- * Bloco de ponta a ponta. Branco abre, lima apresenta e cereja fecha.
+ * Bloco de ponta a ponta. Branco abre, lima apresenta e violeta fecha.
  */
 export default function Panel({ as: Tag = 'section', tone, children, className = '', ...props }) {
   return (

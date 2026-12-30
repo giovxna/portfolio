@@ -114,7 +114,7 @@ export default function Hero() {
             </Link>
             <Link
               to="/#contact"
-              className="inline-flex items-center border border-brand-cherry px-6 py-[0.7rem] rounded-full text-[0.9rem] font-semibold text-brand-cherry hover:bg-brand-cherry hover:text-white transition-colors duration-500 active:scale-[0.97] active:duration-150"
+              className="inline-flex items-center border border-brand-violet px-6 py-[0.7rem] rounded-full text-[0.9rem] font-semibold text-brand-violet hover:bg-brand-violet hover:text-white transition-colors duration-500 active:scale-[0.97] active:duration-150"
             >
               Vamos Conversar
             </Link>

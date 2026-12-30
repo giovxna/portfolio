@@ -77,7 +77,7 @@ export default function ProjectDetail() {
             href={project.repo}
             target="_blank"
             rel="noreferrer"
-            className="arrow-up inline-flex items-center gap-2 border border-brand-cherry px-6 py-[0.7rem] rounded-full text-[0.9rem] font-semibold text-brand-cherry hover:bg-brand-cherry hover:text-brand-paper transition-colors duration-500 active:scale-[0.97] active:duration-150"
+            className="arrow-up inline-flex items-center gap-2 border border-brand-violet px-6 py-[0.7rem] rounded-full text-[0.9rem] font-semibold text-brand-violet hover:bg-brand-violet hover:text-brand-paper transition-colors duration-500 active:scale-[0.97] active:duration-150"
           >
             Ver no GitHub
             <Icon name="arrowUpRight" className="w-[1.1em] h-[1.1em]" strokeWidth="2" />
@@ -87,7 +87,7 @@ export default function ProjectDetail() {
 
       <div
         // aspect-ratio reserva o espaço: a imagem sem dimensão refluía a página toda
-        className={`rounded-[28px] md:rounded-[32px] overflow-hidden mb-12 md:mb-16 border border-border bg-brand-mist ${
+        className={`rounded-[28px] md:rounded-[32px] overflow-hidden mb-12 md:mb-16 border border-border bg-brand-lavender ${
           project.mainImage ? 'aspect-[16/9]' : 'aspect-[4/3] md:aspect-[3/1]'
         }`}
       >
@@ -134,7 +134,7 @@ export default function ProjectDetail() {
               {project.features.map((feature) => (
                 <li key={feature} className="flex items-baseline gap-3 text-text-main font-medium">
                   <span className="text-text-main">
-                    <span className="block w-1.5 h-1.5 rounded-full bg-brand-cherry -translate-y-0.5" />
+                    <span className="block w-1.5 h-1.5 rounded-full bg-brand-mandarin -translate-y-0.5" />
                   </span>
                   {feature}
                 </li>
@@ -149,7 +149,7 @@ export default function ProjectDetail() {
           {project.gallery.map((img, i) => (
             <div
               key={img}
-              className={`rounded-[28px] md:rounded-[32px] overflow-hidden group border border-border aspect-[4/3] bg-brand-mist ${
+              className={`rounded-[28px] md:rounded-[32px] overflow-hidden group border border-border aspect-[4/3] bg-brand-lavender ${
                 i === 2 ? 'col-span-1 md:col-span-2' : ''
               }`}
             >
@@ -171,7 +171,7 @@ export default function ProjectDetail() {
             <SectionTitle>Outros Projetos</SectionTitle>
             <Link
               to="/projects"
-              className="arrow-right inline-flex shrink-0 items-center gap-1.5 py-2 text-sm font-semibold text-text-light hover:text-text-main transition-colors duration-500 border-b border-text-light hover:border-brand-cherry"
+              className="arrow-right inline-flex shrink-0 items-center gap-1.5 py-2 text-sm font-semibold text-text-light hover:text-text-main transition-colors duration-500 border-b border-text-light hover:border-brand-violet"
             >
               Ver todos
               <Icon name="arrowRight" className="w-4 h-4" />

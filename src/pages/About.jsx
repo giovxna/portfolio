@@ -11,11 +11,11 @@ function ProfileCard({ data }) {
       variants={support}
       initial="hidden"
       animate="show"
-      className="lg:sticky lg:top-28 border border-border rounded-3xl overflow-hidden shadow-[0_8px_32px_rgba(58,15,38,0.10)]"
+      className="lg:sticky lg:top-28 border border-border rounded-3xl overflow-hidden shadow-[0_8px_32px_rgba(33,21,79,0.10)]"
     >
       {/* flex-wrap: em tela estreita nome e status empilham em vez de se
           comprimirem, já que o status usa nowrap */}
-      <div className="bg-brand-cherry px-6 py-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+      <div className="bg-brand-violet px-6 py-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <span className="text-white font-semibold tracking-tight">{data.name}</span>
         <span className="flex items-center gap-2 text-white text-xs font-medium whitespace-nowrap">
           <span
@@ -72,7 +72,7 @@ export default function About() {
             <Reveal
               as="p"
               y={14}
-              className="first-letter:float-left first-letter:font-bold first-letter:text-[3.75rem] first-letter:leading-[0.85] first-letter:pr-3 first-letter:pt-1 first-letter:text-brand-cherry"
+              className="first-letter:float-left first-letter:font-bold first-letter:text-[3.75rem] first-letter:leading-[0.85] first-letter:pr-3 first-letter:pt-1 first-letter:text-brand-violet"
             >
               Meu primeiro contato com código foi mexendo em temas do Tumblr. Cresci na{' '}
               <strong className="text-text-main font-semibold">Zona Leste de São Paulo</strong>{' '}
@@ -99,7 +99,7 @@ export default function About() {
             </Reveal>
             <Reveal as="p" y={14}>
               Fora do trabalho, faço{' '}
-              <Link to="/projects" className="link-line is-on text-brand-cherry font-semibold">
+              <Link to="/projects" className="link-line is-on text-brand-violet font-semibold">
                 projetos pessoais
               </Link>{' '}
               para testar ideias novas e resolver problemas de outras pessoas. O resto do tempo vai

@@ -14,16 +14,18 @@ export default {
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
       },
       colors: {
-        // Creme de base, lima nos blocos, cereja em títulos e botões.
-        // Texto corrido é ameixa: cereja sobre lima cansa em parágrafos.
-        // mist é o mesmo lima, bem claro.
-        'brand-paper': '#FEFFF2',
-        'brand-lime': '#D0E86E',
-        'brand-mist': '#F0F7CC',
-        'brand-cherry': '#A31454',
-        'text-main': '#3A0F26',
-        'text-light': '#674458',
-        border: '#E8E6D3',
+        // Lima nos blocos, violeta em títulos e botões, mandarim só em desenho
+        // e bolinha: em texto pequeno ele não tem contraste.
+        // violet é o lavender escurecido, para dar leitura sobre papel e lima.
+        'brand-paper': '#FDFEF6',
+        'brand-lime': '#DBF58A',
+        'brand-lavender': '#8F77EF',
+        'brand-lilac': '#DDD5FC',
+        'brand-violet': '#5638C8',
+        'brand-mandarin': '#EB4B11',
+        'text-main': '#21154F',
+        'text-light': '#51477A',
+        border: '#E3E3DC',
       },
       borderRadius: {
         '4xl': '2rem',

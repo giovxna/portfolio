@@ -32,7 +32,7 @@ export default function ProjectCard({
     >
       {/* as capas são 16:9 e têm texto: no celular mantêm a proporção para não cortar */}
       <div
-        className={`rounded-[28px] md:rounded-[32px] overflow-hidden ${imageHeight} ${project.image ? 'max-md:h-auto max-md:aspect-video' : ''} mb-5 bg-brand-mist flex-shrink-0 transition-transform duration-500 ease-smooth group-hover:-translate-y-1.5 group-active:translate-y-0`}
+        className={`rounded-[28px] md:rounded-[32px] overflow-hidden ${imageHeight} ${project.image ? 'max-md:h-auto max-md:aspect-video' : ''} mb-5 bg-brand-lavender flex-shrink-0 transition-transform duration-500 ease-smooth group-hover:-translate-y-1.5 group-active:translate-y-0`}
       >
         {project.image ? (
           <img
@@ -62,7 +62,7 @@ export default function ProjectCard({
         {showAction && to && (
           <span className="inline-flex items-center gap-2 text-[0.95rem] font-semibold text-text-main mt-4">
             Ver Projeto
-            <span className="w-8 h-8 rounded-full bg-brand-lime flex items-center justify-center transition-[background-color,transform,color] duration-500 group-hover:bg-brand-cherry group-hover:text-white group-hover:-rotate-45 group-hover:scale-110">
+            <span className="w-8 h-8 rounded-full bg-brand-lime flex items-center justify-center transition-[background-color,transform,color] duration-500 group-hover:bg-brand-violet group-hover:text-white group-hover:-rotate-45 group-hover:scale-110">
               <Icon name="arrowRight" className="w-4 h-4" strokeWidth="2" />
             </span>
           </span>

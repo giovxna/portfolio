@@ -18,7 +18,7 @@ function Qreate() {
         d={QR_PATH}
         transform="translate(98.5 48.5) scale(7)"
         shapeRendering="crispEdges"
-        className="fill-brand-cherry"
+        className="fill-brand-mandarin"
       />
     </>
   )
@@ -56,7 +56,7 @@ function EcoInfo() {
   // 100 pontos, 30 em destaque: o dado que abre o estudo de caso
   return (
     <>
-      <text x="0" y="150" className="fill-brand-cherry text-[76px] font-bold tracking-tight">
+      <text x="0" y="150" className="fill-brand-mandarin text-[76px] font-bold tracking-tight">
         30%
       </text>
       <text x="3" y="184" className="fill-text-main text-[20px] font-medium">
@@ -71,7 +71,7 @@ function EcoInfo() {
           cx={190 + (i % 10) * 22}
           cy={51 + Math.floor(i / 10) * 22}
           r="7.5"
-          className={i < 30 ? 'fill-brand-cherry' : 'fill-brand-paper'}
+          className={i < 30 ? 'fill-brand-mandarin' : 'fill-brand-paper'}
         />
       ))}
     </>
@@ -85,7 +85,7 @@ function Posie() {
       <text x="42" y="100" className="fill-brand-lime">
         header.
       </text>
-      <text x="42" y="168" className="fill-brand-mist">
+      <text x="42" y="168" className="fill-brand-lilac">
         payload.
       </text>
       <text x="42" y="236" className="fill-brand-paper">
@@ -136,9 +136,21 @@ function Categoriza() {
 
 function LiterAlura() {
   const books = [
-    { title: 'Dom Casmurro', w: 62, h: 218, spine: 'fill-brand-cherry', text: 'fill-brand-paper' },
+    {
+      title: 'Dom Casmurro',
+      w: 62,
+      h: 218,
+      spine: 'fill-brand-mandarin',
+      text: 'fill-brand-paper',
+    },
     { title: 'Emma', w: 46, h: 172, spine: 'fill-brand-lime', text: 'fill-text-main' },
-    { title: 'Frankenstein', w: 70, h: 236, spine: 'fill-brand-cherry', text: 'fill-brand-paper' },
+    {
+      title: 'Frankenstein',
+      w: 70,
+      h: 236,
+      spine: 'fill-brand-mandarin',
+      text: 'fill-brand-paper',
+    },
     { title: 'Drácula', w: 54, h: 194, spine: 'fill-brand-lime', text: 'fill-text-main' },
     { title: 'Moby Dick', w: 60, h: 208, spine: 'fill-white', text: 'fill-text-main' },
   ]
@@ -157,19 +169,19 @@ function LiterAlura() {
           </text>
         </g>
       ))}
-      <rect x="20" y="266" width="360" height="8" rx="4" className="fill-brand-cherry" />
+      <rect x="20" y="266" width="360" height="8" rx="4" className="fill-brand-mandarin" />
     </>
   )
 }
 
 const covers = {
   2: { Art: Qreate, bg: 'bg-brand-lime' },
-  3: { Art: EmployeeCrud, bg: 'bg-brand-mist' },
+  3: { Art: EmployeeCrud, bg: 'bg-brand-lavender' },
   4: { Art: EcoInfo, bg: 'bg-brand-lime' },
-  6: { Art: Posie, bg: 'bg-brand-cherry' },
+  6: { Art: Posie, bg: 'bg-brand-violet' },
   7: { Art: CaseEconomia, bg: 'bg-brand-lime' },
   9: { Art: Categoriza, bg: 'bg-brand-lime' },
-  10: { Art: LiterAlura, bg: 'bg-brand-mist' },
+  10: { Art: LiterAlura, bg: 'bg-brand-lavender' },
 }
 
 /** `fallback` é o texto exibido quando o projeto ainda não tem desenho próprio. */
@@ -178,7 +190,7 @@ export default function ProjectCover({ id, fallback }) {
 
   if (!cover) {
     return (
-      <div className="flex h-full w-full items-center justify-center bg-brand-mist text-xl font-semibold text-text-main">
+      <div className="flex h-full w-full items-center justify-center bg-brand-lavender text-xl font-semibold text-text-main">
         {fallback}
       </div>
     )

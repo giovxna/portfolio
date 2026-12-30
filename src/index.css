@@ -20,19 +20,19 @@
     /* clip em vez de hidden: contém overflow sem criar contexto de scroll,
        que é o que torna position:sticky frágil no header */
     overflow-x: clip;
-    color: #3a0f26;
-    background-color: #fefff2;
+    color: #21154f;
+    background-color: #fdfef6;
   }
 
   h1,
   h2,
   h3 {
-    color: #a31454;
+    color: #5638c8;
   }
 
   ::selection {
-    background-color: #d0e86e;
-    color: #3a0f26;
+    background-color: #ddd5fc;
+    color: #21154f;
   }
 
   body::after {
@@ -48,7 +48,7 @@
 
   /* Indicador de foco único para todo elemento interativo. */
   :focus-visible {
-    outline: 3px solid #3a0f26;
+    outline: 3px solid #21154f;
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -70,8 +70,8 @@
 @layer components {
   /* Botão principal */
   .btn-pill {
-    background-color: #a31454;
-    color: #fefff2;
+    background-color: #5638c8;
+    color: #fdfef6;
     padding: 0.7rem 1.5rem;
     border-radius: 9999px;
     font-weight: 600;
@@ -84,7 +84,7 @@
 
   @media (hover: hover) and (pointer: fine) {
     .btn-pill:hover {
-      background-color: #7f0e40;
+      background-color: #40289e;
       transform: translateY(-2px);
     }
   }
@@ -144,7 +144,7 @@
 
   /* Chip escuro usado nas tags de projeto */
   .chip-dark {
-    background-color: #a31454;
-    color: #fefff2;
+    background-color: #5638c8;
+    color: #fdfef6;
   }
 }

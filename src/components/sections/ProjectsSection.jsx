@@ -12,7 +12,7 @@ export default function ProjectsSection() {
         <SectionTitle>Projetos</SectionTitle>
         <Link
           to="/projects"
-          className="arrow-right inline-flex shrink-0 items-center gap-1.5 py-2 text-sm font-semibold text-text-light hover:text-text-main transition-colors duration-500 border-b border-text-light hover:border-brand-cherry"
+          className="arrow-right inline-flex shrink-0 items-center gap-1.5 py-2 text-sm font-semibold text-text-light hover:text-text-main transition-colors duration-500 border-b border-text-light hover:border-brand-violet"
         >
           Ver todos
           <Icon name="arrowRight" className="w-4 h-4" />
