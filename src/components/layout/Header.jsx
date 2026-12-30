@@ -82,7 +82,7 @@ export default function Header() {
             <span
               aria-hidden="true"
               style={{ width: underline.width, transform: `translateX(${underline.left}px)` }}
-              className="absolute -bottom-1.5 left-0 h-[2px] rounded-full bg-brand-violet transition-[transform,width] duration-500 ease-smooth"
+              className="absolute -bottom-1.5 left-0 h-[2px] rounded-full bg-brand-violet transition-[transform,width] duration-[600ms] ease-spring"
             />
           )}
         </nav>
@@ -90,7 +90,7 @@ export default function Header() {
         <div className="hidden md:block justify-self-end">
           {/* Link de router, não <a href="/#contact">: a âncora provocava reload
               completo e o scroll forçado para o topo matava o destino #contact */}
-          <Link to="/#contact" className="btn-pill">
+          <Link to="/#contact" className="btn btn-pill">
             Vamos Conversar
           </Link>
         </div>
@@ -105,7 +105,7 @@ export default function Header() {
           className="md:hidden -mr-2 w-11 h-11 flex flex-col items-center justify-center gap-[5px]"
         >
           <span
-            className={`block h-[2px] w-6 bg-brand-violet transition-transform duration-500 ${
+            className={`block h-[2px] w-6 bg-brand-violet transition-transform duration-[600ms] ease-spring ${
               menuOpen ? 'translate-y-[7px] rotate-45' : ''
             }`}
           />
@@ -115,7 +115,7 @@ export default function Header() {
             }`}
           />
           <span
-            className={`block h-[2px] w-6 bg-brand-violet transition-transform duration-500 ${
+            className={`block h-[2px] w-6 bg-brand-violet transition-transform duration-[600ms] ease-spring ${
               menuOpen ? '-translate-y-[7px] -rotate-45' : ''
             }`}
           />
@@ -131,7 +131,7 @@ export default function Header() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.4, ease: easeOut }}
+            transition={{ duration: 0.6, ease: easeOut }}
             className="md:hidden overflow-hidden"
           >
             <div className="px-5 pt-6 pb-1 flex flex-col gap-1 border-t border-border mt-5">
@@ -154,7 +154,7 @@ export default function Header() {
               <Link
                 to="/#contact"
                 onClick={() => setMenuOpen(false)}
-                className="btn-pill text-center mt-3"
+                className="btn btn-pill justify-center mt-3"
               >
                 Vamos Conversar
               </Link>

@@ -20,7 +20,7 @@ function NotFound() {
         Esse link pode estar desatualizado ou o projeto saiu do ar. A listagem completa continua
         disponível.
       </p>
-      <Link to="/projects" className="btn-pill inline-flex items-center gap-2">
+      <Link to="/projects" className="btn btn-pill arrow-right">
         Ver todos os projetos
         <Icon name="arrowRight" className="w-[1.1em] h-[1.1em]" strokeWidth="2" />
       </Link>
@@ -77,7 +77,7 @@ export default function ProjectDetail() {
             href={project.repo}
             target="_blank"
             rel="noreferrer"
-            className="arrow-up inline-flex items-center gap-2 border border-brand-violet px-6 py-[0.7rem] rounded-full text-[0.9rem] font-semibold text-brand-violet hover:bg-brand-violet hover:text-brand-paper transition-colors duration-500 active:scale-[0.97] active:duration-150"
+            className="btn btn-outline arrow-up"
           >
             Ver no GitHub
             <Icon name="arrowUpRight" className="w-[1.1em] h-[1.1em]" strokeWidth="2" />
@@ -158,7 +158,7 @@ export default function ProjectDetail() {
                 alt=""
                 loading="lazy"
                 decoding="async"
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                className="w-full h-full object-cover transition-transform duration-[900ms] ease-smooth group-hover:scale-[1.04]"
               />
             </div>
           ))}
@@ -171,7 +171,7 @@ export default function ProjectDetail() {
             <SectionTitle>Outros Projetos</SectionTitle>
             <Link
               to="/projects"
-              className="arrow-right inline-flex shrink-0 items-center gap-1.5 py-2 text-sm font-semibold text-text-light hover:text-text-main transition-colors duration-500 border-b border-text-light hover:border-brand-violet"
+              className="arrow-right link-line is-on inline-flex shrink-0 items-center gap-1.5 py-2 text-sm font-semibold text-text-light hover:text-brand-violet"
             >
               Ver todos
               <Icon name="arrowRight" className="w-4 h-4" />

@@ -7,6 +7,8 @@ export default {
       transitionTimingFunction: {
         // mesma curva de src/lib/motion.js
         smooth: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+        // passa um tiquinho do ponto e volta: botões e setas (mesma do .btn)
+        spring: 'cubic-bezier(0.3, 1.35, 0.5, 1)',
       },
       fontFamily: {
         sans: ['Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif'],

@@ -21,7 +21,7 @@ export default function Footer() {
       <Reveal order={1} y={12} className="flex flex-wrap items-center gap-x-8 gap-y-4">
         <a
           href={`mailto:${EMAIL}`}
-          className="arrow-up inline-flex items-center gap-2 bg-brand-paper text-brand-violet px-6 md:px-7 py-3 rounded-full font-semibold text-[0.95rem] hover:bg-brand-lime focus-visible:outline-brand-paper transition-[background-color,transform] duration-500 active:scale-[0.97] active:duration-150"
+          className="btn btn-light arrow-up md:px-7 py-3 text-[0.95rem] focus-visible:outline-brand-paper"
         >
           Entre em Contato
           <Icon name="arrowUpRight" className="w-[1.1em] h-[1.1em]" strokeWidth="2" />

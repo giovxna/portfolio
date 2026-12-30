@@ -10,7 +10,7 @@ export const easeOut = [0.25, 0.46, 0.45, 0.94]
 
 export const lead = {
   hidden: { opacity: 0, y: 16 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: easeOut } },
+  show: { opacity: 1, y: 0, transition: { duration: 0.9, ease: easeOut } },
 }
 
 export const support = {
@@ -18,7 +18,7 @@ export const support = {
   show: (delay = 0.08) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.7, delay, ease: easeOut },
+    transition: { duration: 0.8, delay, ease: easeOut },
   }),
 }
 

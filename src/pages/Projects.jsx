@@ -22,15 +22,22 @@ function Showcase() {
       aria-hidden="true"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.5, ease: easeOut }}
+      transition={{ duration: 0.6, ease: easeOut }}
     >
       {showcase.map(({ id, className, from, rotate }) => (
         <motion.div
           key={id}
           initial={{ x: from, rotate: 0 }}
           animate={{ x: '0%', rotate }}
-          transition={{ type: 'spring', duration: 1.3, bounce: 0.15, delay: 0.15 }}
-          whileHover={{ y: -10, transition: { duration: 0.5, ease: easeOut } }}
+          transition={{
+            type: 'spring',
+            duration: 1.3,
+            bounce: 0.15,
+            delay: 0.15,
+            // sem isto, a capa esperava 0,15s para descer quando o mouse saía
+            y: { type: 'spring', duration: 0.8, bounce: 0.25 },
+          }}
+          whileHover={{ y: -10 }}
           className={`absolute w-[40%] aspect-square rounded-[24px] overflow-hidden border-4 border-brand-paper shadow-[0_10px_30px_rgba(33,21,79,0.18)] ${className}`}
         >
           <ProjectCover id={id} />
@@ -48,7 +55,7 @@ export default function Projects() {
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: easeOut }}
+            transition={{ duration: 0.9, ease: easeOut }}
           >
             <h1 className="text-[clamp(2rem,4.4vw,3.25rem)] font-bold tracking-[-0.035em] leading-[1.08]">
               Meus projetos

@@ -41,7 +41,7 @@ function Pages() {
       // 'default' é a primeira visita: ali o fade só atrasaria o conteúdo
       initial={key === 'default' ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.5, ease: easeOut }}
+      transition={{ duration: 0.6, ease: easeOut }}
     >
       <Routes>
         <Route path="/" element={<Home />} />

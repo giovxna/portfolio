@@ -108,14 +108,11 @@ export default function Hero() {
             custom={0.14}
             className="flex flex-wrap items-center gap-3"
           >
-            <Link to="/projects" className="btn-pill inline-flex items-center gap-2">
+            <Link to="/projects" className="btn btn-pill arrow-right">
               Ver Projetos
               <Icon name="arrowRight" className="w-[1.1em] h-[1.1em]" strokeWidth="2" />
             </Link>
-            <Link
-              to="/#contact"
-              className="inline-flex items-center border border-brand-violet px-6 py-[0.7rem] rounded-full text-[0.9rem] font-semibold text-brand-violet hover:bg-brand-violet hover:text-white transition-colors duration-500 active:scale-[0.97] active:duration-150"
-            >
+            <Link to="/#contact" className="btn btn-outline">
               Vamos Conversar
             </Link>
           </motion.div>

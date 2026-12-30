@@ -22,7 +22,7 @@ function ExpItem({ item, defaultOpen }) {
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-controls={panelId}
-        className={`w-full text-left grid grid-cols-1 md:grid-cols-[180px_1.4fr_1fr] gap-2 md:gap-6 px-3 sm:px-4 py-6 md:py-7 rounded-xl transition-colors duration-500 ${
+        className={`group w-full text-left grid grid-cols-1 md:grid-cols-[180px_1.4fr_1fr] gap-2 md:gap-6 px-3 sm:px-4 py-6 md:py-7 rounded-xl transition-colors duration-500 ${
           open ? 'bg-brand-lilac' : 'hover:bg-brand-lilac'
         }`}
       >
@@ -34,14 +34,14 @@ function ExpItem({ item, defaultOpen }) {
           <span className="text-sm text-text-light">{item.duration}</span>
         </div>
 
-        <div className="text-brand-violet font-bold tracking-[-0.03em] text-[1.3rem] md:text-2xl leading-tight self-center">
+        <div className="text-brand-violet font-bold tracking-[-0.03em] text-[1.3rem] md:text-2xl leading-tight self-center transition-transform duration-[600ms] ease-spring group-hover:translate-x-1.5">
           {item.company}
         </div>
 
         <div className="flex items-center justify-between md:justify-end gap-4 text-text-light text-sm">
           <span>{item.role}</span>
           <span
-            className={`w-7 h-7 rounded-full border flex items-center justify-center flex-shrink-0 transition-[transform,background-color,border-color,color] duration-500 ease-smooth ${
+            className={`w-7 h-7 rounded-full border flex items-center justify-center flex-shrink-0 transition-[transform,background-color,border-color,color] duration-[600ms] ease-spring ${
               open
                 ? 'rotate-180 bg-brand-violet border-brand-violet text-white'
                 : 'border-text-light text-text-main'
@@ -62,7 +62,7 @@ function ExpItem({ item, defaultOpen }) {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.5, ease: easeOut }}
+            transition={{ duration: 0.6, ease: easeOut }}
             style={{ overflow: 'hidden' }}
           >
             <div className="px-3 sm:px-4 md:pl-[220px] pt-4 pb-8">
