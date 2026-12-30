@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { profileCard } from '../data/profile'
 import Panel from '../components/ui/Panel'
+import Reveal from '../components/ui/Reveal'
 import { lead, support } from '../lib/motion'
 
 function ProfileCard({ data }) {
@@ -68,41 +69,42 @@ export default function About() {
 
           <div className="lg:pt-16 space-y-6 text-text-light text-base leading-[1.75]">
             {/* first-letter no lugar de um <span> solto: o leitor de tela lia a palavra sem a inicial */}
-            <p className="first-letter:float-left first-letter:font-bold first-letter:text-[3.75rem] first-letter:leading-[0.85] first-letter:pr-3 first-letter:pt-1 first-letter:text-brand-cherry">
+            <Reveal
+              as="p"
+              y={14}
+              className="first-letter:float-left first-letter:font-bold first-letter:text-[3.75rem] first-letter:leading-[0.85] first-letter:pr-3 first-letter:pt-1 first-letter:text-brand-cherry"
+            >
               Meu primeiro contato com código foi mexendo em temas do Tumblr. Cresci na{' '}
               <strong className="text-text-main font-semibold">Zona Leste de São Paulo</strong>{' '}
               desmontando layouts para descobrir por que funcionavam, e essa curiosidade me levou à{' '}
               <strong className="text-text-main font-semibold">SPTech</strong>. Foi lá que me
               encontrei no backend e na arquitetura de software.
-            </p>
-            <p>
+            </Reveal>
+            <Reveal as="p" y={14}>
               No <strong className="text-text-main font-semibold">Itaú Unibanco</strong>, trabalhei
               com dados. Automatizei a coleta e o processamento com Python e AWS e criei controles
               de qualidade para os indicadores que a liderança usava nas decisões. Foi ali que
               entendi o que é trabalhar em grande escala.
-            </p>
-            <p>
+            </Reveal>
+            <Reveal as="p" y={14}>
               Na <strong className="text-text-main font-semibold">Alper Seguros</strong>, desenvolvi
               APIs em C# e .NET para propostas, cotações e apólices. Também trabalhei na redução de
               custos do Azure e no monitoramento das aplicações.
-            </p>
-            <p>
+            </Reveal>
+            <Reveal as="p" y={14}>
               Hoje, na <strong className="text-text-main font-semibold">Webmotors</strong>, crio
               microsserviços com .NET e AWS e acompanho tudo pelo Datadog. Para mim, uma entrega só
               termina quando o serviço está rápido e estável em produção. No momento, estudo para a
               certificação AWS Developer.
-            </p>
-            <p>
+            </Reveal>
+            <Reveal as="p" y={14}>
               Fora do trabalho, faço{' '}
-              <Link
-                to="/projects"
-                className="text-brand-cherry font-semibold underline underline-offset-4"
-              >
+              <Link to="/projects" className="link-line is-on text-brand-cherry font-semibold">
                 projetos pessoais
               </Link>{' '}
               para testar ideias novas e resolver problemas de outras pessoas. O resto do tempo vai
               para música, leitura e arte.
-            </p>
+            </Reveal>
           </div>
         </div>
       </section>

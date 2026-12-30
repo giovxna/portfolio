@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import Reveal from '../ui/Reveal'
 import SectionTitle from '../ui/SectionTitle'
 import { experience } from '../../data/experience'
 import Icon from '../ui/Icon'
@@ -21,7 +22,7 @@ function ExpItem({ item, defaultOpen }) {
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-controls={panelId}
-        className={`w-full text-left grid grid-cols-1 md:grid-cols-[180px_1.4fr_1fr] gap-2 md:gap-6 px-3 sm:px-4 py-6 md:py-7 rounded-xl transition-colors duration-200 ${
+        className={`w-full text-left grid grid-cols-1 md:grid-cols-[180px_1.4fr_1fr] gap-2 md:gap-6 px-3 sm:px-4 py-6 md:py-7 rounded-xl transition-colors duration-500 ${
           open ? 'bg-brand-mist' : 'hover:bg-brand-mist'
         }`}
       >
@@ -40,7 +41,7 @@ function ExpItem({ item, defaultOpen }) {
         <div className="flex items-center justify-between md:justify-end gap-4 text-text-light text-sm">
           <span>{item.role}</span>
           <span
-            className={`w-7 h-7 rounded-full border flex items-center justify-center flex-shrink-0 transition-[transform,background-color,border-color,color] duration-200 ${
+            className={`w-7 h-7 rounded-full border flex items-center justify-center flex-shrink-0 transition-[transform,background-color,border-color,color] duration-500 ease-smooth ${
               open
                 ? 'rotate-180 bg-brand-cherry border-brand-cherry text-white'
                 : 'border-text-light text-text-main'
@@ -58,10 +59,10 @@ function ExpItem({ item, defaultOpen }) {
             id={panelId}
             role="region"
             aria-labelledby={buttonId}
-            initial={{ height: 0 }}
-            animate={{ height: 'auto' }}
-            exit={{ height: 0 }}
-            transition={{ duration: 0.25, ease: easeOut }}
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.5, ease: easeOut }}
             style={{ overflow: 'hidden' }}
           >
             <div className="px-3 sm:px-4 md:pl-[220px] pt-4 pb-8">
@@ -95,7 +96,9 @@ export default function ExperienceSection() {
         <div className="border-t border-border">
           {/* o cargo atual abre sozinho: é o que mais interessa a quem recruta */}
           {experience.map((item, index) => (
-            <ExpItem key={item.id} item={item} defaultOpen={index === 0} />
+            <Reveal key={item.id} order={index} y={16}>
+              <ExpItem item={item} defaultOpen={index === 0} />
+            </Reveal>
           ))}
         </div>
       </div>

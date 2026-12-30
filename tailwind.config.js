@@ -6,7 +6,7 @@ export default {
     extend: {
       transitionTimingFunction: {
         // mesma curva de src/lib/motion.js
-        'out-strong': 'cubic-bezier(0.23, 1, 0.32, 1)',
+        smooth: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
       },
       fontFamily: {
         sans: ['Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif'],

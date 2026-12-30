@@ -36,24 +36,39 @@ export default function RouteManager() {
     document.title = TITLES[pathname] ?? 'Projeto | Giovana Siqueira'
   }, [pathname])
 
-  // guarda a posição ao sair desta entrada do histórico
+  // Guarda a posição enquanto a pessoa rola. Medir só na saída não serve: a
+  // página já encolheu na troca. O teste da chave descarta esse encolhimento.
   useEffect(() => {
-    const save = () => scrollPositions.set(key, window.scrollY)
-    window.addEventListener('pagehide', save)
-    return () => {
-      save()
-      window.removeEventListener('pagehide', save)
+    const save = () => {
+      if ((window.history.state?.key ?? 'default') === key) {
+        scrollPositions.set(key, window.scrollY)
+      }
     }
+    window.addEventListener('scroll', save, { passive: true })
+    return () => window.removeEventListener('scroll', save)
   }, [key])
 
   useEffect(() => {
+    // 'instant' em troca de página: deslizar até o topo competia com a entrada
+    const jumpTo = (top) => window.scrollTo({ top, behavior: 'instant' })
+    let frame
+
     // POP = voltar/avançar: restaura onde a pessoa estava.
-    // O rAF dá um frame para a rota (que pode ser lazy) pintar antes do scroll.
+    // Espera a rota (que pode ser lazy) ter altura para isso, por até ~1s.
     if (navigationType === 'POP') {
       const saved = scrollPositions.get(key)
       if (saved != null) {
-        requestAnimationFrame(() => window.scrollTo(0, saved))
-        return
+        let tries = 60
+        const restore = () => {
+          const reachable = document.documentElement.scrollHeight - window.innerHeight
+          if (reachable < saved && tries-- > 0) {
+            frame = requestAnimationFrame(restore)
+            return
+          }
+          jumpTo(saved)
+        }
+        frame = requestAnimationFrame(restore)
+        return () => cancelAnimationFrame(frame)
       }
     }
 
@@ -61,12 +76,12 @@ export default function RouteManager() {
       const target = document.querySelector(hash)
       if (target) {
         // scroll-padding-top no html compensa o header sticky
-        requestAnimationFrame(() => target.scrollIntoView())
-        return
+        frame = requestAnimationFrame(() => target.scrollIntoView())
+        return () => cancelAnimationFrame(frame)
       }
     }
 
-    window.scrollTo(0, 0)
+    jumpTo(0)
   }, [key, hash, pathname, navigationType])
 
   // Move o foco para o conteúdo principal a cada navegação, menos no primeiro

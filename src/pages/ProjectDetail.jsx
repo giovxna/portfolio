@@ -5,6 +5,7 @@ import { MotionBadge } from '../components/ui/Badge'
 import SectionTitle from '../components/ui/SectionTitle'
 import ProjectCover from '../components/ui/ProjectCover'
 import ProjectCard from '../components/ui/ProjectCard'
+import Reveal from '../components/ui/Reveal'
 import Icon from '../components/ui/Icon'
 import { fade, lead, support } from '../lib/motion'
 
@@ -43,7 +44,7 @@ export default function ProjectDetail() {
         <motion.div variants={fade} className="mb-8">
           <Link
             to="/projects"
-            className="inline-flex items-center gap-2 py-2 text-sm font-semibold text-text-light hover:text-text-main transition-colors duration-200"
+            className="arrow-left inline-flex items-center gap-2 py-2 text-sm font-semibold text-text-light hover:text-text-main transition-colors duration-500"
           >
             <Icon name="arrowLeft" className="w-4 h-4" />
             Todos os projetos
@@ -76,7 +77,7 @@ export default function ProjectDetail() {
             href={project.repo}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 border border-brand-cherry px-6 py-[0.7rem] rounded-full text-[0.9rem] font-semibold text-brand-cherry hover:bg-brand-cherry hover:text-brand-paper transition-colors duration-200 active:scale-[0.97]"
+            className="arrow-up inline-flex items-center gap-2 border border-brand-cherry px-6 py-[0.7rem] rounded-full text-[0.9rem] font-semibold text-brand-cherry hover:bg-brand-cherry hover:text-brand-paper transition-colors duration-500 active:scale-[0.97] active:duration-150"
           >
             Ver no GitHub
             <Icon name="arrowUpRight" className="w-[1.1em] h-[1.1em]" strokeWidth="2" />
@@ -117,15 +118,15 @@ export default function ProjectDetail() {
 
         <article className="space-y-12">
           {project.sections.map((section) => (
-            <div key={section.title}>
+            <Reveal key={section.title}>
               <h2 className="text-[clamp(1.3rem,2.1vw,1.6rem)] leading-tight tracking-[-0.03em] font-bold mb-4">
                 {section.title}
               </h2>
               <p className="text-text-light text-base leading-[1.75]">{section.body}</p>
-            </div>
+            </Reveal>
           ))}
 
-          <div>
+          <Reveal>
             <h2 className="text-[clamp(1.3rem,2.1vw,1.6rem)] leading-tight tracking-[-0.03em] font-bold mb-4">
               Destaques
             </h2>
@@ -139,7 +140,7 @@ export default function ProjectDetail() {
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
         </article>
       </section>
 
@@ -170,7 +171,7 @@ export default function ProjectDetail() {
             <SectionTitle>Outros Projetos</SectionTitle>
             <Link
               to="/projects"
-              className="inline-flex shrink-0 items-center gap-1.5 py-2 text-sm font-semibold text-text-light hover:text-text-main transition-colors border-b border-text-light hover:border-brand-cherry"
+              className="arrow-right inline-flex shrink-0 items-center gap-1.5 py-2 text-sm font-semibold text-text-light hover:text-text-main transition-colors duration-500 border-b border-text-light hover:border-brand-cherry"
             >
               Ver todos
               <Icon name="arrowRight" className="w-4 h-4" />
@@ -178,14 +179,15 @@ export default function ProjectDetail() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {outros.map((p) => (
-              <ProjectCard
-                key={p.id}
-                project={p}
-                to={`/projects/${p.id}`}
-                imageHeight="h-56 md:h-64"
-                showAction={false}
-              />
+            {outros.map((p, i) => (
+              <Reveal key={p.id} order={i} y={28}>
+                <ProjectCard
+                  project={p}
+                  to={`/projects/${p.id}`}
+                  imageHeight="h-56 md:h-64"
+                  showAction={false}
+                />
+              </Reveal>
             ))}
           </div>
         </section>

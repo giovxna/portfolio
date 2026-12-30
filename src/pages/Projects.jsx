@@ -3,13 +3,15 @@ import { allProjects, projectDetails } from '../data/projects'
 import Panel from '../components/ui/Panel'
 import ProjectCard from '../components/ui/ProjectCard'
 import ProjectCover from '../components/ui/ProjectCover'
-import { easeOut, support } from '../lib/motion'
+import Reveal from '../components/ui/Reveal'
+import { easeOut } from '../lib/motion'
 
 // Capas desenhadas que abrem a página: Employee CRUD, Posie e LiterAlura.
+// `from` é a distância até o centro: elas começam empilhadas e se abrem em leque.
 const showcase = [
-  { id: 3, className: 'left-0 top-10 -rotate-6' },
-  { id: 6, className: 'left-[30%] top-0 rotate-2 z-raised' },
-  { id: 10, className: 'right-0 top-12 rotate-[8deg]' },
+  { id: 3, className: 'left-0 top-10', from: '75%', rotate: -6 },
+  { id: 6, className: 'left-[30%] top-0 z-raised', from: '0%', rotate: 2 },
+  { id: 10, className: 'right-0 top-12', from: '-75%', rotate: 8 },
 ]
 
 /** Decorativa: os mesmos projetos aparecem na lista, com título e link. */
@@ -18,17 +20,21 @@ function Showcase() {
     <motion.div
       className="relative h-52 sm:h-72 w-full max-w-[520px] mx-auto"
       aria-hidden="true"
-      variants={support}
-      initial="hidden"
-      animate="show"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.5, ease: easeOut }}
     >
-      {showcase.map(({ id, className }) => (
-        <div
+      {showcase.map(({ id, className, from, rotate }) => (
+        <motion.div
           key={id}
+          initial={{ x: from, rotate: 0 }}
+          animate={{ x: '0%', rotate }}
+          transition={{ type: 'spring', duration: 1.3, bounce: 0.15, delay: 0.15 }}
+          whileHover={{ y: -10, transition: { duration: 0.5, ease: easeOut } }}
           className={`absolute w-[40%] aspect-square rounded-[24px] overflow-hidden border-4 border-brand-paper shadow-[0_10px_30px_rgba(58,15,38,0.18)] ${className}`}
         >
           <ProjectCover id={id} />
-        </div>
+        </motion.div>
       ))}
     </motion.div>
   )
@@ -63,15 +69,13 @@ export default function Projects() {
 
         <div className="grid grid-cols-12 gap-x-6 gap-y-10 md:gap-y-12">
           {allProjects.map((project, i) => (
-            <motion.div
+            <Reveal
               key={project.id}
               className={
                 project.size === 'large' ? 'col-span-12 lg:col-span-8' : 'col-span-12 lg:col-span-4'
               }
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.5, delay: (i % 2) * 0.06, ease: easeOut }}
+              order={i % 2}
+              y={28}
             >
               <ProjectCard
                 project={project}
@@ -81,7 +85,7 @@ export default function Projects() {
                 priority={i === 0}
                 className="h-full"
               />
-            </motion.div>
+            </Reveal>
           ))}
         </div>
       </section>

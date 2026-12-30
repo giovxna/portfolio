@@ -1,20 +1,56 @@
-import { lazy, Suspense } from 'react'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import { MotionConfig } from 'framer-motion'
+import { lazy, Suspense, useEffect } from 'react'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { MotionConfig, motion } from 'framer-motion'
 import Header from './components/layout/Header'
 import Footer from './components/layout/Footer'
 import RouteManager from './components/layout/RouteManager'
 import Home from './pages/Home'
+import { easeOut } from './lib/motion'
 
 // Home fica no bundle inicial porque é a porta de entrada.
 // As outras três saem do bundle e carregam quando a rota é visitada.
-const About = lazy(() => import('./pages/About'))
-const Projects = lazy(() => import('./pages/Projects'))
-const ProjectDetail = lazy(() => import('./pages/ProjectDetail'))
+const loadAbout = () => import('./pages/About')
+const loadProjects = () => import('./pages/Projects')
+const loadDetail = () => import('./pages/ProjectDetail')
 
-/** Reserva altura enquanto a rota lazy chega, para a troca não colapsar o layout. */
+const About = lazy(loadAbout)
+const Projects = lazy(loadProjects)
+const ProjectDetail = lazy(loadDetail)
+
+/** Reserva altura enquanto a rota lazy chega, para o rodapé não piscar no meio da tela. */
 function RouteFallback() {
-  return <div className="min-h-[60vh]" aria-hidden="true" />
+  return <div className="min-h-screen" aria-hidden="true" />
+}
+
+/** Cada página surge com um fade curto, no lugar do corte seco. */
+function Pages() {
+  const { pathname, key } = useLocation()
+
+  // com a página já aberta, busca as outras: a troca não passa pelo vazio
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      // se a rede falhar aqui, a rota tenta de novo quando for visitada
+      Promise.allSettled([loadAbout(), loadProjects(), loadDetail()])
+    }, 1500)
+    return () => clearTimeout(timer)
+  }, [])
+
+  return (
+    <motion.div
+      key={pathname}
+      // 'default' é a primeira visita: ali o fade só atrasaria o conteúdo
+      initial={key === 'default' ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.5, ease: easeOut }}
+    >
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/projects" element={<Projects />} />
+        <Route path="/projects/:id" element={<ProjectDetail />} />
+      </Routes>
+    </motion.div>
+  )
 }
 
 export default function App() {
@@ -37,12 +73,7 @@ export default function App() {
         {/* tabIndex -1 permite que o RouteManager mande o foco para cá a cada rota */}
         <main id="main" tabIndex={-1} className="focus:outline-none">
           <Suspense fallback={<RouteFallback />}>
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/projects" element={<Projects />} />
-              <Route path="/projects/:id" element={<ProjectDetail />} />
-            </Routes>
+            <Pages />
           </Suspense>
         </main>
 

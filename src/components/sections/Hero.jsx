@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { heroCard } from '../../data/profile'
 import Icon from '../ui/Icon'
 import Panel from '../ui/Panel'
-import { lead, support } from '../../lib/motion'
+import { easeOut, lead, support } from '../../lib/motion'
 
 function Portrait() {
   const [semFoto, setSemFoto] = useState(false)
@@ -17,8 +17,11 @@ function Portrait() {
             GS
           </div>
         ) : (
-          // a foto não anima: opacity 0 atrasaria a pintura do maior elemento da tela
-          <img
+          // só a escala se move: opacity 0 atrasaria a pintura do maior elemento da tela
+          <motion.img
+            initial={{ scale: 1.08 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 1.3, ease: easeOut }}
             src="/giovana.webp"
             alt="Giovana Siqueira"
             width="800"
@@ -36,7 +39,13 @@ function Portrait() {
 
 function Contacts() {
   return (
-    <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-x-8 gap-y-3 border-t border-text-main/20 mt-12 py-5">
+    <motion.div
+      variants={support}
+      custom={0.2}
+      initial="hidden"
+      animate="show"
+      className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-x-8 gap-y-3 border-t border-text-main/20 mt-12 py-5"
+    >
       <p className="shrink-0 font-semibold text-text-main">
         {heroCard.name}
         <span className="block text-sm font-medium text-text-light">{heroCard.role}</span>
@@ -55,9 +64,9 @@ function Contacts() {
                 href={href}
                 target={href.startsWith('mailto:') ? undefined : '_blank'}
                 rel="noreferrer"
-                className="min-w-0 py-2 [overflow-wrap:anywhere] underline-offset-4 hover:underline"
+                className="min-w-0 py-2 [overflow-wrap:anywhere]"
               >
-                {label}
+                <span className="link-line">{label}</span>
               </a>
             ) : (
               <span>{label}</span>
@@ -65,7 +74,7 @@ function Contacts() {
           </li>
         ))}
       </ul>
-    </div>
+    </motion.div>
   )
 }
 
@@ -105,7 +114,7 @@ export default function Hero() {
             </Link>
             <Link
               to="/#contact"
-              className="inline-flex items-center border border-brand-cherry px-6 py-[0.7rem] rounded-full text-[0.9rem] font-semibold text-brand-cherry hover:bg-brand-cherry hover:text-white transition-colors duration-200 active:scale-[0.97]"
+              className="inline-flex items-center border border-brand-cherry px-6 py-[0.7rem] rounded-full text-[0.9rem] font-semibold text-brand-cherry hover:bg-brand-cherry hover:text-white transition-colors duration-500 active:scale-[0.97] active:duration-150"
             >
               Vamos Conversar
             </Link>

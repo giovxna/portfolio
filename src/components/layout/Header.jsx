@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useLayoutEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { NavLink, Link } from 'react-router-dom'
+import { NavLink, Link, useLocation } from 'react-router-dom'
 import { navLinks } from '../../data/navigation'
 import { easeOut } from '../../lib/motion'
 
@@ -8,6 +8,24 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const toggleRef = useRef(null)
+  const navRef = useRef(null)
+  const [underline, setUnderline] = useState(null)
+  const { pathname } = useLocation()
+
+  // Um traço só, que desliza até o link ativo. Medido à mão: o layoutId do
+  // framer-motion soma o scroll da página e errava a posição no header sticky.
+  useLayoutEffect(() => {
+    const nav = navRef.current
+    const measure = () => {
+      const active = nav.querySelector('[aria-current="page"]')
+      setUnderline(active ? { left: active.offsetLeft, width: active.offsetWidth } : null)
+    }
+    measure()
+    // refaz a conta quando a fonte carrega ou o menu aparece ao alargar a tela
+    const observer = new ResizeObserver(measure)
+    observer.observe(nav)
+    return () => observer.disconnect()
+  }, [pathname])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50)
@@ -29,16 +47,16 @@ export default function Header() {
 
   // o estado ativo não pode ser só cor: ganha peso e um traço embaixo
   const navLinkClass = ({ isActive }) =>
-    `relative text-sm transition-colors duration-200 ${
+    `relative text-sm transition-colors duration-500 ${
       isActive
-        ? 'font-semibold text-brand-cherry after:absolute after:-bottom-1.5 after:left-0 after:h-[2px] after:w-full after:rounded-full after:bg-brand-cherry'
+        ? 'font-semibold text-brand-cherry'
         : 'font-medium text-text-light hover:text-text-main'
     }`
 
   return (
     // altura fixa: animar o padding no scroll refluía a página inteira
     <header
-      className={`sticky top-0 z-header bg-brand-paper/90 backdrop-blur-lg py-4 transition-shadow duration-200 ${
+      className={`sticky top-0 z-header bg-brand-paper/90 backdrop-blur-lg py-4 transition-shadow duration-500 ${
         scrolled ? 'shadow-sm' : ''
       }`}
     >
@@ -50,12 +68,23 @@ export default function Header() {
           Giovana.
         </Link>
 
-        <nav aria-label="Navegação principal" className="hidden md:flex gap-8">
+        <nav
+          ref={navRef}
+          aria-label="Navegação principal"
+          className="relative hidden md:flex gap-8"
+        >
           {navLinks.map(({ label, to }) => (
             <NavLink key={label} to={to} end={to === '/'} className={navLinkClass}>
               {label}
             </NavLink>
           ))}
+          {underline && (
+            <span
+              aria-hidden="true"
+              style={{ width: underline.width, transform: `translateX(${underline.left}px)` }}
+              className="absolute -bottom-1.5 left-0 h-[2px] rounded-full bg-brand-cherry transition-[transform,width] duration-500 ease-smooth"
+            />
+          )}
         </nav>
 
         <div className="hidden md:block justify-self-end">
@@ -76,17 +105,17 @@ export default function Header() {
           className="md:hidden -mr-2 w-11 h-11 flex flex-col items-center justify-center gap-[5px]"
         >
           <span
-            className={`block h-[2px] w-6 bg-brand-cherry transition-transform duration-300 ${
+            className={`block h-[2px] w-6 bg-brand-cherry transition-transform duration-500 ${
               menuOpen ? 'translate-y-[7px] rotate-45' : ''
             }`}
           />
           <span
-            className={`block h-[2px] w-6 bg-brand-cherry transition-opacity duration-200 ${
+            className={`block h-[2px] w-6 bg-brand-cherry transition-opacity duration-500 ${
               menuOpen ? 'opacity-0' : ''
             }`}
           />
           <span
-            className={`block h-[2px] w-6 bg-brand-cherry transition-transform duration-300 ${
+            className={`block h-[2px] w-6 bg-brand-cherry transition-transform duration-500 ${
               menuOpen ? '-translate-y-[7px] -rotate-45' : ''
             }`}
           />
@@ -102,7 +131,7 @@ export default function Header() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: easeOut }}
+            transition={{ duration: 0.4, ease: easeOut }}
             className="md:hidden overflow-hidden"
           >
             <div className="px-5 pt-6 pb-1 flex flex-col gap-1 border-t border-border mt-5">
@@ -114,7 +143,7 @@ export default function Header() {
                   end={to === '/'}
                   onClick={() => setMenuOpen(false)}
                   className={({ isActive }) =>
-                    `flex min-h-[44px] items-center text-base transition-colors duration-200 ${
+                    `flex min-h-[44px] items-center text-base transition-colors duration-500 ${
                       isActive ? 'font-semibold text-text-main' : 'font-medium text-text-light'
                     }`
                   }
