@@ -4,15 +4,24 @@ export const featuredProjects = [
     tag: 'React • Java',
     title: 'Travel Sisters',
     description:
-      'Plataforma que conecta mulheres a empresas de vans de viagem, com motoristas e passageiras mulheres. Projeto em equipe onde atuei no front-end.',
-    image: '/travel-sisters.png',
+      'Conecta mulheres a empresas de vans de viagem, com motoristas e passageiras mulheres. Trabalhei no front-end, em uma equipe de cinco pessoas.',
+    image: '/travel-sisters.webp',
+  },
+  {
+    id: 2,
+    tag: 'Java • AWS',
+    title: 'Qreate',
+    description:
+      'Transforma qualquer texto em QR Code, guarda a imagem na AWS e devolve o link pronto para usar.',
+    image: null,
+    imageFallback: 'Spring Boot + S3',
   },
   {
     id: 5,
     tag: 'IA • Educação',
     title: 'EducaLab',
     description:
-      'Tutor virtual que adapta a explicação ao nível de quem pergunta. Feito na Imersão IA da Alura com o Google.',
+      'Tutor com IA que muda a explicação conforme o nível de quem pergunta. Feito na Imersão IA da Alura com o Google.',
     image: 'https://github.com/user-attachments/assets/a936540f-a123-40a2-ad18-80700a92e2f7',
   },
 ]
@@ -23,8 +32,8 @@ export const allProjects = [
     tag: 'React • Java',
     title: 'Travel Sisters',
     description:
-      'Plataforma que conecta mulheres a empresas de vans de viagem, com motoristas e passageiras mulheres.',
-    image: '/travel-sisters.png',
+      'Conecta mulheres a empresas de vans de viagem, com motoristas e passageiras mulheres. Trabalhei no front-end, em uma equipe de cinco pessoas.',
+    image: '/travel-sisters.webp',
     repo: 'https://github.com/Travel-Sisters',
     size: 'large',
   },
@@ -32,7 +41,8 @@ export const allProjects = [
     id: 2,
     tag: 'Java • AWS',
     title: 'Qreate',
-    description: 'API REST que gera QR Codes e armazena as imagens no S3.',
+    description:
+      'Transforma qualquer texto em QR Code, guarda a imagem na AWS e devolve o link pronto para usar.',
     image: null,
     imageFallback: 'Spring Boot + S3',
     repo: 'https://github.com/giovxna/qreate',
@@ -42,7 +52,8 @@ export const allProjects = [
     id: 3,
     tag: 'C# • .NET',
     title: 'Employee CRUD',
-    description: 'Gestão de funcionários em .NET, com camadas separadas e princípios SOLID.',
+    description:
+      'Cadastro de funcionários em .NET que fiz para praticar SOLID e separação em camadas.',
     image: null,
     imageFallback: '.NET em camadas',
     repo: 'https://github.com/giovxna/employee-crud',
@@ -53,7 +64,7 @@ export const allProjects = [
     tag: 'Fullstack • React',
     title: 'Eco.Info',
     description:
-      'Plataforma de educação ambiental que transforma dado científico em conteúdo prático e acessível.',
+      'Traduz dados científicos em ações simples para quem quer reduzir o próprio impacto ambiental.',
     image: null,
     imageFallback: 'Educação ambiental',
     repo: 'https://github.com/giovxna/eco.info',
@@ -64,7 +75,7 @@ export const allProjects = [
     tag: 'IA • Educação',
     title: 'EducaLab',
     description:
-      'Tutor virtual que adapta a explicação ao nível de quem pergunta. Feito na Imersão IA da Alura com o Google.',
+      'Tutor com IA que muda a explicação conforme o nível de quem pergunta. Feito na Imersão IA da Alura com o Google.',
     image: 'https://github.com/user-attachments/assets/a936540f-a123-40a2-ad18-80700a92e2f7',
     repo: 'https://github.com/giovxna/educa.lab',
     size: 'large',
@@ -73,7 +84,8 @@ export const allProjects = [
     id: 6,
     tag: 'Java • Security',
     title: 'Posie',
-    description: 'API em Spring com autenticação via JWT e Spring Security.',
+    description:
+      'API com autenticação por JWT. Configurei os filtros do Spring Security à mão para entender o fluxo inteiro.',
     image: null,
     imageFallback: 'JWT + Spring Security',
     repo: 'https://github.com/giovxna/posie',
@@ -84,7 +96,7 @@ export const allProjects = [
     tag: 'Python • Dados',
     title: 'Case Economia',
     description:
-      'Análise exploratória dos empréstimos públicos da União, procurando padrões e tendências nos dados.',
+      'Análise dos empréstimos públicos da União em Python, da limpeza da base até os gráficos e as conclusões.',
     image: null,
     imageFallback: 'Análise exploratória',
     repo: 'https://github.com/giovxna/case-economia',
@@ -95,7 +107,7 @@ export const allProjects = [
     tag: 'Saúde • Frontend',
     title: 'HealUs',
     description:
-      'Plataforma de saúde preventiva com conteúdo sobre sono, autocuidado e hábitos saudáveis.',
+      'Site de saúde preventiva com dicas de sono, autocuidado e hábitos que dá para aplicar no mesmo dia.',
     image:
       'https://raw.githubusercontent.com/giovxna/heal-us/main/public/assets/images/capa-heal-us.png',
     repo: 'https://github.com/giovxna/heal-us',
@@ -105,7 +117,8 @@ export const allProjects = [
     id: 9,
     tag: 'Java • MongoDB',
     title: 'Categoriza',
-    description: 'API de catálogo de produtos em Spring com MongoDB.',
+    description:
+      'API de catálogo para produtos com características bem diferentes entre si. Por isso escolhi o MongoDB.',
     image: null,
     imageFallback: 'Spring + MongoDB',
     repo: 'https://github.com/giovxna/categoriza',
@@ -115,7 +128,8 @@ export const allProjects = [
     id: 10,
     tag: 'Java • Spring',
     title: 'LiterAlura',
-    description: 'Catálogo de livros que consome a API Gutendex, com Hibernate e banco H2.',
+    description:
+      'Busca livros na API Gutendex e monta um catálogo próprio, com autores e vários idiomas.',
     image: null,
     imageFallback: 'Catálogo de livros',
     repo: 'https://github.com/giovxna/literalura-challenge',
@@ -128,7 +142,7 @@ export const projectDetails = {
     title: 'Travel Sisters',
     intro:
       'Plataforma que conecta mulheres a empresas de vans de viagem. Motoristas e passageiras são todas mulheres, e a proposta é que a viagem seja segura de ponta a ponta.',
-    mainImage: '/travel-sisters.png',
+    mainImage: '/travel-sisters.webp',
     repo: 'https://github.com/Travel-Sisters',
     info: {
       Contexto: 'Projeto em equipe',

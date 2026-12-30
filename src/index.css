@@ -3,11 +3,36 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    /* o header sticky mede ~80px: evita que âncoras e o elemento focado fiquem atrás dele */
+    scroll-padding-top: 6rem;
+  }
+
+  /* scroll suave só para quem não pediu menos movimento */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-    color: #0f0f0d;
-    background-color: #f7efe2;
+    /* clip em vez de hidden: contém overflow sem criar contexto de scroll,
+       que é o que torna position:sticky frágil no header */
+    overflow-x: clip;
+    color: #3a0f26;
+    background-color: #fefff2;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: #a31454;
+  }
+
+  ::selection {
+    background-color: #d0e86e;
+    color: #3a0f26;
   }
 
   body::after {
@@ -18,34 +43,60 @@
     background-size: 180px 180px;
     opacity: 0.022;
     pointer-events: none;
-    z-index: 9998;
+    z-index: 60;
+  }
+
+  /* Indicador de foco único para todo elemento interativo. */
+  :focus-visible {
+    outline: 3px solid #3a0f26;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Respeita prefers-reduced-motion em tudo que é CSS (inclui o animate-pulse do status).
+     As animações do framer-motion são tratadas pelo MotionConfig em App.jsx. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
 @layer components {
-  /* Pílula amarela com texto preto, igual à referência */
+  /* Botão principal */
   .btn-pill {
-    background-color: #feae17;
-    color: #0f0f0d;
-    padding: 0.75rem 1.75rem;
+    background-color: #a31454;
+    color: #fefff2;
+    padding: 0.7rem 1.5rem;
     border-radius: 9999px;
     font-weight: 600;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     display: inline-block;
     transition:
-      transform 0.3s ease,
-      background-color 0.3s ease;
+      transform 0.16s cubic-bezier(0.23, 1, 0.32, 1),
+      background-color 0.2s ease;
   }
 
-  .btn-pill:hover {
-    background-color: #fe6138;
-    color: #f7efe2;
-    transform: translateY(-2px);
+  @media (hover: hover) and (pointer: fine) {
+    .btn-pill:hover {
+      background-color: #7f0e40;
+      transform: translateY(-2px);
+    }
   }
 
-  /* Chip preto usado nas tags de projeto */
+  /* feedback de toque: no mobile o hover não existe e o tap ficava sem resposta */
+  .btn-pill:active {
+    transform: translateY(0) scale(0.97);
+  }
+
+  /* Chip escuro usado nas tags de projeto */
   .chip-dark {
-    background-color: #0f0f0d;
-    color: #f7efe2;
+    background-color: #a31454;
+    color: #fefff2;
   }
 }

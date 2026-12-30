@@ -1,15 +1,13 @@
 import { forwardRef } from 'react'
-import { motion } from 'framer-motion'
 
 /**
  * Título das seções (Sobre mim, Projetos, Experiência, Outros Projetos).
- * Use MotionSectionTitle quando o título participar de uma animação de entrada.
  */
 const SectionTitle = forwardRef(function SectionTitle({ children, className = '', ...props }, ref) {
   return (
     <h2
       ref={ref}
-      className={`text-[clamp(2rem,5vw,3rem)] font-bold tracking-tight leading-tight ${className}`}
+      className={`text-[clamp(1.8rem,3.8vw,2.6rem)] font-bold tracking-[-0.035em] leading-[1.08] ${className}`}
       {...props}
     >
       {children}
@@ -18,5 +16,3 @@ const SectionTitle = forwardRef(function SectionTitle({ children, className = ''
 })
 
 export default SectionTitle
-
-export const MotionSectionTitle = motion(SectionTitle)

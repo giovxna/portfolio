@@ -1,174 +1,179 @@
-import { useParams, Link, Navigate } from 'react-router-dom'
+import { useParams, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { projectDetails, allProjects } from '../data/projects'
 import { MotionBadge } from '../components/ui/Badge'
 import SectionTitle from '../components/ui/SectionTitle'
-import ImageFallback from '../components/ui/ImageFallback'
+import ProjectCover from '../components/ui/ProjectCover'
 import ProjectCard from '../components/ui/ProjectCard'
+import Icon from '../components/ui/Icon'
+import { fade, lead, support } from '../lib/motion'
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 40 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } },
+/** Antes era um <Navigate> silencioso: a pessoa caía em /projects sem entender por quê. */
+function NotFound() {
+  return (
+    <section className="max-w-[1080px] mx-auto px-5 sm:px-6 pt-16 md:pt-24 pb-24 text-center">
+      <h1 className="text-[clamp(1.75rem,6vw,3rem)] font-bold tracking-[-0.035em] leading-tight mb-4">
+        Projeto não encontrado
+      </h1>
+      <p className="text-text-light text-[1.05rem] leading-relaxed max-w-[460px] mx-auto mb-8">
+        Esse link pode estar desatualizado ou o projeto saiu do ar. A listagem completa continua
+        disponível.
+      </p>
+      <Link to="/projects" className="btn-pill inline-flex items-center gap-2">
+        Ver todos os projetos
+        <Icon name="arrowRight" className="w-[1.1em] h-[1.1em]" strokeWidth="2" />
+      </Link>
+    </section>
+  )
 }
 
 export default function ProjectDetail() {
   const { id } = useParams()
   const project = projectDetails[id]
 
-  if (!project) return <Navigate to="/projects" replace />
+  if (!project) return <NotFound />
 
   const naListagem = allProjects.find((p) => String(p.id) === id)
   const outros = allProjects.filter((p) => String(p.id) !== id && projectDetails[p.id]).slice(0, 2)
-  // títulos de uma palavra só ficariam inteiros em verde, então destaca-se apenas o ponto
-  const palavras = project.title.split(' ')
-  const inicio = palavras.slice(0, -1).join(' ')
-  const fim = palavras.slice(-1)
 
   return (
-    <div className="max-w-[1200px] mx-auto px-5 sm:px-6">
-      <motion.section
-        className="pt-16 md:pt-24 pb-10 md:pb-16"
-        initial="hidden"
-        animate="show"
-        variants={{ show: { transition: { staggerChildren: 0.1 } } }}
-      >
-        <MotionBadge variants={fadeUp} className="mb-8">
+    <div className="max-w-[1080px] mx-auto px-5 sm:px-6">
+      <motion.section className="pt-8 md:pt-12 pb-8 md:pb-10" initial="hidden" animate="show">
+        {/* volta explícita para a listagem: só havia "Ver todos" no fim da página */}
+        <motion.div variants={fade} className="mb-8">
+          <Link
+            to="/projects"
+            className="inline-flex items-center gap-2 py-2 text-sm font-semibold text-text-light hover:text-text-main transition-colors duration-200"
+          >
+            <Icon name="arrowLeft" className="w-4 h-4" />
+            Todos os projetos
+          </Link>
+        </motion.div>
+
+        <MotionBadge variants={fade} className="mb-8">
           {naListagem?.tag ?? 'Estudo de caso'}
         </MotionBadge>
 
         <motion.h1
-          variants={fadeUp}
-          className="text-[clamp(2rem,7vw,5rem)] font-extrabold tracking-tight leading-tight mb-6"
+          variants={lead}
+          className="text-[clamp(2rem,4.4vw,3.25rem)] font-bold tracking-[-0.035em] leading-[1.08] mb-4 text-balance max-w-[24ch]"
         >
-          {inicio ? (
-            <>
-              {inicio} <em className="text-brand-green">{fim}.</em>
-            </>
-          ) : (
-            <>
-              {fim}
-              <em className="text-brand-green">.</em>
-            </>
-          )}
+          {project.title}
         </motion.h1>
 
         <motion.p
-          variants={fadeUp}
-          className="text-text-light text-[1.05rem] leading-[1.8] max-w-[700px] mb-8"
+          variants={support}
+          custom={0.08}
+          className="text-base md:text-lg leading-relaxed max-w-[34em] mb-8 text-pretty"
         >
           {project.intro}
         </motion.p>
 
         {project.repo && (
           <motion.a
-            variants={fadeUp}
+            variants={support}
+            custom={0.14}
             href={project.repo}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 border border-text-main px-7 py-3 rounded-full text-[0.95rem] font-semibold text-text-main hover:bg-text-main hover:text-brand-cream transition-colors duration-200"
+            className="inline-flex items-center gap-2 border border-brand-cherry px-6 py-[0.7rem] rounded-full text-[0.9rem] font-semibold text-brand-cherry hover:bg-brand-cherry hover:text-brand-paper transition-colors duration-200 active:scale-[0.97]"
           >
-            Ver no GitHub ↗
+            Ver no GitHub
+            <Icon name="arrowUpRight" className="w-[1.1em] h-[1.1em]" strokeWidth="2" />
           </motion.a>
         )}
       </motion.section>
 
-      <motion.div
-        className="rounded-[40px] overflow-hidden mb-14 md:mb-24 border border-border"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      <div
+        // aspect-ratio reserva o espaço: a imagem sem dimensão refluía a página toda
+        className={`rounded-[28px] md:rounded-[32px] overflow-hidden mb-12 md:mb-16 border border-border bg-brand-mist ${
+          project.mainImage ? 'aspect-[16/9]' : 'aspect-[4/3] md:aspect-[3/1]'
+        }`}
       >
         {project.mainImage ? (
-          <img src={project.mainImage} alt={project.title} className="w-full" />
+          <img
+            src={project.mainImage}
+            alt={`Captura de tela do projeto ${project.title}`}
+            loading="eager"
+            decoding="async"
+            className="w-full h-full object-cover"
+          />
         ) : (
-          <ImageFallback className="h-44 md:h-60">{project.imageFallback}</ImageFallback>
+          <ProjectCover id={id} fallback={project.imageFallback} />
         )}
-      </motion.div>
+      </div>
 
-      <section className="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-10 md:gap-16 mb-16 md:mb-28">
-        <motion.aside
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <div className="bg-white rounded-[40px] p-6 md:p-8 border border-border md:sticky md:top-28">
+      <section className="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-10 md:gap-16 mb-12 md:mb-20">
+        <aside>
+          <div className="bg-white rounded-[28px] md:rounded-[32px] p-6 md:p-8 border border-border md:sticky md:top-28">
             {Object.entries(project.info).map(([label, value]) => (
               <div key={label} className="mb-6 last:mb-0">
-                <span className="block text-[0.68rem] font-bold uppercase tracking-widest text-text-light mb-1.5">
-                  {label}
-                </span>
-                <span className="text-lg font-medium text-text-main">{value}</span>
+                <span className="block text-sm text-text-light mb-1">{label}</span>
+                <span className="text-base font-medium text-text-main">{value}</span>
               </div>
             ))}
           </div>
-        </motion.aside>
+        </aside>
 
-        <motion.article
-          className="space-y-12"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        >
+        <article className="space-y-12">
           {project.sections.map((section) => (
             <div key={section.title}>
-              <h2 className="text-2xl font-bold tracking-tight mb-5 text-text-main">
+              <h2 className="text-[clamp(1.3rem,2.1vw,1.6rem)] leading-tight tracking-[-0.03em] font-bold mb-4">
                 {section.title}
               </h2>
-              <p className="text-text-light text-[1.05rem] leading-[1.8]">{section.body}</p>
+              <p className="text-text-light text-base leading-[1.75]">{section.body}</p>
             </div>
           ))}
 
           <div>
-            <h2 className="text-2xl font-bold tracking-tight mb-5 text-text-main">Destaques</h2>
+            <h2 className="text-[clamp(1.3rem,2.1vw,1.6rem)] leading-tight tracking-[-0.03em] font-bold mb-4">
+              Destaques
+            </h2>
             <ul className="space-y-3">
               {project.features.map((feature) => (
                 <li key={feature} className="flex items-baseline gap-3 text-text-main font-medium">
-                  <span className="text-brand-coral text-sm flex-shrink-0">✦</span>
+                  <span className="text-text-main">
+                    <span className="block w-1.5 h-1.5 rounded-full bg-brand-cherry -translate-y-0.5" />
+                  </span>
                   {feature}
                 </li>
               ))}
             </ul>
           </div>
-        </motion.article>
+        </article>
       </section>
 
       {project.gallery?.length > 0 && (
-        <motion.section
-          className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16 md:mb-24"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12 md:mb-20">
           {project.gallery.map((img, i) => (
             <div
               key={img}
-              className={`rounded-[40px] overflow-hidden group border border-border ${
+              className={`rounded-[28px] md:rounded-[32px] overflow-hidden group border border-border aspect-[4/3] bg-brand-mist ${
                 i === 2 ? 'col-span-1 md:col-span-2' : ''
               }`}
             >
               <img
                 src={img}
                 alt=""
-                className="w-full transition-transform duration-500 group-hover:scale-[1.03]"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               />
             </div>
           ))}
-        </motion.section>
+        </section>
       )}
 
       {outros.length > 0 && (
-        <section className="mb-16 md:mb-24">
-          <div className="flex justify-between items-end gap-4 mb-10 md:mb-14">
+        <section className="mb-12 md:mb-20">
+          <div className="flex justify-between items-end gap-4 mb-6 md:mb-8">
             <SectionTitle>Outros Projetos</SectionTitle>
             <Link
               to="/projects"
-              className="text-sm font-semibold text-text-light hover:text-text-main transition-colors border-b border-text-light hover:border-text-main pb-0.5"
+              className="inline-flex shrink-0 items-center gap-1.5 py-2 text-sm font-semibold text-text-light hover:text-text-main transition-colors border-b border-text-light hover:border-brand-cherry"
             >
-              Ver todos →
+              Ver todos
+              <Icon name="arrowRight" className="w-4 h-4" />
             </Link>
           </div>
 

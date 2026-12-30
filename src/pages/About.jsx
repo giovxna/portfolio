@@ -1,25 +1,26 @@
-﻿import { motion } from 'framer-motion'
+import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import { profileCard } from '../data/profile'
-import Badge from '../components/ui/Badge'
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 40 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } },
-}
+import Panel from '../components/ui/Panel'
+import { lead, support } from '../lib/motion'
 
 function ProfileCard({ data }) {
   return (
     <motion.div
-      variants={fadeUp}
-      whileHover={{ rotate: 0, y: -6 }}
-      initial={{ rotate: 1.5 }}
-      className="border border-border rounded-3xl overflow-hidden shadow-[0_8px_32px_rgba(9,63,49,0.10)] cursor-default"
-      style={{ rotate: '1.5deg' }}
+      variants={support}
+      initial="hidden"
+      animate="show"
+      className="lg:sticky lg:top-28 border border-border rounded-3xl overflow-hidden shadow-[0_8px_32px_rgba(58,15,38,0.10)]"
     >
-      <div className="bg-brand-green px-7 py-6 flex items-center justify-between gap-4">
+      {/* flex-wrap: em tela estreita nome e status empilham em vez de se
+          comprimirem, já que o status usa nowrap */}
+      <div className="bg-brand-cherry px-6 py-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <span className="text-white font-semibold tracking-tight">{data.name}</span>
-        <span className="flex items-center gap-2 text-white/70 text-xs font-medium whitespace-nowrap">
-          <span className="w-2 h-2 rounded-full bg-brand-coral animate-pulse flex-shrink-0" />
+        <span className="flex items-center gap-2 text-white text-xs font-medium whitespace-nowrap">
+          <span
+            className="w-2 h-2 rounded-full bg-white animate-pulse flex-shrink-0"
+            aria-hidden="true"
+          />
           {data.status}
         </span>
       </div>
@@ -28,22 +29,16 @@ function ProfileCard({ data }) {
         {data.rows.map(({ label, value, highlight }) => (
           <div
             key={label}
-            className="grid grid-cols-[100px_1fr] gap-4 px-7 py-4 border-b border-border last:border-b-0 items-center"
+            className="grid grid-cols-[112px_1fr] gap-4 px-6 py-4 border-b border-border last:border-b-0 items-center"
           >
-            <span className="text-[0.68rem] font-bold uppercase tracking-widest text-text-light">
-              {label}
-            </span>
+            <span className="text-sm text-text-light">{label}</span>
             <span
-              className={`text-sm font-medium ${highlight ? 'text-brand-green' : 'text-text-main'}`}
+              className={`text-sm ${highlight ? 'font-semibold text-text-main' : 'font-medium text-text-main'}`}
             >
               {value}
             </span>
           </div>
         ))}
-      </div>
-
-      <div className="bg-brand-cream px-7 py-5">
-        <p className="font-serif italic text-sm text-text-light leading-relaxed">{data.quote}</p>
       </div>
     </motion.div>
   )
@@ -52,68 +47,64 @@ function ProfileCard({ data }) {
 export default function About() {
   return (
     <>
-      <section className="max-w-[1200px] mx-auto px-5 sm:px-6 pt-14 md:pt-24 pb-14 md:pb-20">
-        <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center"
-          initial="hidden"
-          animate="show"
-          variants={{ show: { transition: { staggerChildren: 0.12 } } }}
-        >
-          <motion.div variants={fadeUp}>
-            <Badge className="mb-8">A pessoa por trás dos commits</Badge>
-            <h1 className="text-[clamp(2rem,7vw,5rem)] font-extrabold tracking-tight leading-tight mb-6">
-              Aprendendo a construir, <br /> aprendendo a{' '}
-              <em className=" text-brand-green">resolver</em>.
-            </h1>
-          </motion.div>
-
-          <ProfileCard data={profileCard} />
+      {/* a base extra em telas menores é o espaço que o cartão invade */}
+      <Panel tone="lime" className="pt-12 md:pt-16 pb-28 lg:pb-16">
+        <motion.div className="lg:max-w-[58%]" variants={lead} initial="hidden" animate="show">
+          <h1 className="text-[clamp(2rem,4.4vw,3.25rem)] font-bold tracking-[-0.035em] leading-[1.08] text-balance">
+            Um pouco sobre mim
+          </h1>
+          <blockquote className="mt-5 font-medium tracking-[-0.02em] text-[clamp(1.15rem,1.9vw,1.4rem)] leading-snug max-w-[24em] text-pretty">
+            “Entrei na área para criar coisas que façam diferença na vida de outras pessoas.”
+          </blockquote>
         </motion.div>
-      </section>
+      </Panel>
 
-      <section className="max-w-[1200px] mx-auto px-5 sm:px-6 pb-16 md:pb-24">
-        <motion.div
-          className="grid grid-cols-1 md:grid-cols-[1fr_0.6fr] gap-10 md:gap-16"
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <div className="space-y-6 text-text-light text-[1.05rem] leading-[1.8]">
-            <p>
-              <span className="float-left font-serif text-[5rem] leading-[0.8] pr-4 pt-1 text-brand-coral">
-                M
-              </span>
-              inha história não começou num diploma, começou dissecando temas de Tumblr. Cresci na{' '}
+      <section className="max-w-[1080px] mx-auto px-5 sm:px-6 pb-12 md:pb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-10 lg:gap-16">
+          {/* o cartão sobe sobre o bloco lima e acompanha a leitura */}
+          <aside className="lg:order-2 -mt-20 lg:-mt-56">
+            <ProfileCard data={profileCard} />
+          </aside>
+
+          <div className="lg:pt-16 space-y-6 text-text-light text-base leading-[1.75]">
+            {/* first-letter no lugar de um <span> solto: o leitor de tela lia a palavra sem a inicial */}
+            <p className="first-letter:float-left first-letter:font-bold first-letter:text-[3.75rem] first-letter:leading-[0.85] first-letter:pr-3 first-letter:pt-1 first-letter:text-brand-cherry">
+              Meu primeiro contato com código foi mexendo em temas do Tumblr. Cresci na{' '}
               <strong className="text-text-main font-semibold">Zona Leste de São Paulo</strong>{' '}
-              desmontando layouts para descobrir por que aquilo funcionava. Essa curiosidade me
-              levou à <strong className="text-text-main font-semibold">SPTech</strong>, onde eu me
+              desmontando layouts para descobrir por que funcionavam, e essa curiosidade me levou à{' '}
+              <strong className="text-text-main font-semibold">SPTech</strong>. Foi lá que me
               encontrei no backend e na arquitetura de software.
             </p>
             <p>
-              Foi no <strong className="text-text-main font-semibold">Itaú Unibanco</strong>, como
-              estagiária em dados, que eu entendi o que significa escala. Trabalhei com pipelines de
-              ingestão e processamento em Python e AWS, e com controles de governança que garantiam
-              a qualidade dos indicadores usados nas decisões do banco.
+              No <strong className="text-text-main font-semibold">Itaú Unibanco</strong>, trabalhei
+              com dados. Automatizei a coleta e o processamento com Python e AWS e criei controles
+              de qualidade para os indicadores que a liderança usava nas decisões. Foi ali que
+              entendi o que é trabalhar em grande escala.
             </p>
             <p>
-              Hoje, na <strong className="text-text-main font-semibold">Webmotors</strong>, trabalho
-              nos serviços que ligam quem procura ao carro certo. No dia a dia desenvolvo APIs em C#
-              e .NET, cuido de arquiteturas em nuvem (estou estudando para a certificação AWS) e
-              acompanho a saúde das nossas Lambdas no Datadog. Não considero uma entrega pronta só
-              porque subiu para produção. Ela precisa performar bem e se manter estável.
+              Na <strong className="text-text-main font-semibold">Alper Seguros</strong>, desenvolvi
+              APIs em C# e .NET para propostas, cotações e apólices. Também trabalhei na redução de
+              custos do Azure e no monitoramento das aplicações.
             </p>
             <p>
-              Fora do trabalho, uso tecnologia em projetos pessoais que resolvem problemas de outras
-              pessoas. É onde eu testo ideias novas e continuo aprendendo no meu ritmo.
+              Hoje, na <strong className="text-text-main font-semibold">Webmotors</strong>, crio
+              microsserviços com .NET e AWS e acompanho tudo pelo Datadog. Para mim, uma entrega só
+              termina quando o serviço está rápido e estável em produção. No momento, estudo para a
+              certificação AWS Developer.
+            </p>
+            <p>
+              Fora do trabalho, faço{' '}
+              <Link
+                to="/projects"
+                className="text-brand-cherry font-semibold underline underline-offset-4"
+              >
+                projetos pessoais
+              </Link>{' '}
+              para testar ideias novas e resolver problemas de outras pessoas. O resto do tempo vai
+              para música, leitura e arte.
             </p>
           </div>
-
-          <blockquote className="border-l-2 border-brand-coral pl-6 md:pl-8 font-serif italic text-[clamp(1.4rem,3vw,1.8rem)] text-text-main leading-snug self-start mt-4">
-            “Entrei na área querendo impactar a vida de outras pessoas com criações próprias e
-            criativas.”
-          </blockquote>
-        </motion.div>
+        </div>
       </section>
     </>
   )

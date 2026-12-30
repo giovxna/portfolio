@@ -1,11 +1,13 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { NavLink, Link } from 'react-router-dom'
 import { navLinks } from '../../data/navigation'
+import { easeOut } from '../../lib/motion'
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const toggleRef = useRef(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50)
@@ -13,65 +15,78 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // Esc fecha o menu e devolve o foco para o botão que o abriu
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKeyDown = (event) => {
+      if (event.key !== 'Escape') return
+      setMenuOpen(false)
+      toggleRef.current?.focus()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [menuOpen])
+
+  // o estado ativo não pode ser só cor: ganha peso e um traço embaixo
+  const navLinkClass = ({ isActive }) =>
+    `relative text-sm transition-colors duration-200 ${
+      isActive
+        ? 'font-semibold text-brand-cherry after:absolute after:-bottom-1.5 after:left-0 after:h-[2px] after:w-full after:rounded-full after:bg-brand-cherry'
+        : 'font-medium text-text-light hover:text-text-main'
+    }`
+
   return (
-    <motion.header
-      className={`sticky top-0 z-50 bg-brand-cream/90 backdrop-blur-lg transition-all duration-300 ${
-        scrolled ? 'py-4 shadow-sm' : 'py-5 md:py-6'
+    // altura fixa: animar o padding no scroll refluía a página inteira
+    <header
+      className={`sticky top-0 z-header bg-brand-paper/90 backdrop-blur-lg py-4 transition-shadow duration-200 ${
+        scrolled ? 'shadow-sm' : ''
       }`}
-      initial={{ y: -20, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
     >
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-6 flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr]">
+      <div className="max-w-[1080px] mx-auto px-5 sm:px-6 flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr]">
         <Link
           to="/"
-          className="font-extrabold text-lg sm:text-xl tracking-tight text-text-main md:justify-self-start"
+          className="font-bold tracking-tight text-xl sm:text-[1.4rem] leading-none text-brand-cherry md:justify-self-start"
         >
           Giovana.
         </Link>
 
-        <nav className="hidden md:flex gap-8">
+        <nav aria-label="Navegação principal" className="hidden md:flex gap-8">
           {navLinks.map(({ label, to }) => (
-            <NavLink
-              key={label}
-              to={to}
-              end={to === '/'}
-              className={({ isActive }) =>
-                `text-sm font-medium transition-colors duration-200 ${
-                  isActive ? 'text-text-main' : 'text-text-light hover:text-text-main'
-                }`
-              }
-            >
+            <NavLink key={label} to={to} end={to === '/'} className={navLinkClass}>
               {label}
             </NavLink>
           ))}
         </nav>
 
         <div className="hidden md:block justify-self-end">
-          <a href="/#contact" className="btn-pill">
+          {/* Link de router, não <a href="/#contact">: a âncora provocava reload
+              completo e o scroll forçado para o topo matava o destino #contact */}
+          <Link to="/#contact" className="btn-pill">
             Vamos Conversar
-          </a>
+          </Link>
         </div>
 
         <button
+          ref={toggleRef}
           type="button"
           onClick={() => setMenuOpen((open) => !open)}
           aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
           aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
           className="md:hidden -mr-2 w-11 h-11 flex flex-col items-center justify-center gap-[5px]"
         >
           <span
-            className={`block h-[2px] w-6 bg-text-main transition-transform duration-300 ${
+            className={`block h-[2px] w-6 bg-brand-cherry transition-transform duration-300 ${
               menuOpen ? 'translate-y-[7px] rotate-45' : ''
             }`}
           />
           <span
-            className={`block h-[2px] w-6 bg-text-main transition-opacity duration-200 ${
+            className={`block h-[2px] w-6 bg-brand-cherry transition-opacity duration-200 ${
               menuOpen ? 'opacity-0' : ''
             }`}
           />
           <span
-            className={`block h-[2px] w-6 bg-text-main transition-transform duration-300 ${
+            className={`block h-[2px] w-6 bg-brand-cherry transition-transform duration-300 ${
               menuOpen ? '-translate-y-[7px] -rotate-45' : ''
             }`}
           />
@@ -82,13 +97,15 @@ export default function Header() {
         {menuOpen && (
           <motion.nav
             key="mobile-menu"
+            id="mobile-menu"
+            aria-label="Navegação principal"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.25, ease: easeOut }}
             className="md:hidden overflow-hidden"
           >
-            <div className="px-5 pt-6 pb-1 flex flex-col gap-5 border-t border-border mt-5">
+            <div className="px-5 pt-6 pb-1 flex flex-col gap-1 border-t border-border mt-5">
               {/* fecha o menu ao escolher um destino */}
               {navLinks.map(({ label, to }) => (
                 <NavLink
@@ -97,25 +114,25 @@ export default function Header() {
                   end={to === '/'}
                   onClick={() => setMenuOpen(false)}
                   className={({ isActive }) =>
-                    `text-base font-medium transition-colors duration-200 ${
-                      isActive ? 'text-text-main' : 'text-text-light'
+                    `flex min-h-[44px] items-center text-base transition-colors duration-200 ${
+                      isActive ? 'font-semibold text-text-main' : 'font-medium text-text-light'
                     }`
                   }
                 >
                   {label}
                 </NavLink>
               ))}
-              <a
-                href="/#contact"
+              <Link
+                to="/#contact"
                 onClick={() => setMenuOpen(false)}
-                className="btn-pill text-center mt-1"
+                className="btn-pill text-center mt-3"
               >
                 Vamos Conversar
-              </a>
+              </Link>
             </div>
           </motion.nav>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   )
 }

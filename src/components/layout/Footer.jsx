@@ -1,52 +1,50 @@
-﻿import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { footerLinks } from '../../data/navigation'
+import Icon from '../ui/Icon'
+import Panel from '../ui/Panel'
+
+const EMAIL = 'siqueira.giiovana@gmail.com'
+
+const linkClass =
+  'flex min-h-[44px] items-center font-semibold underline-offset-4 hover:underline focus-visible:outline-brand-paper'
 
 export default function Footer() {
   return (
-    <motion.footer
-      id="contact"
-      className="bg-brand-green text-white py-16 md:py-24 px-5 sm:px-6 text-center"
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.8 }}
-    >
-      <h2 className="text-[clamp(1.6rem,7vw,4rem)] font-bold tracking-tight leading-tight mb-4">
-        Chegou até aqui,
-        <br />
-        então bora conversar?
+    <Panel as="footer" id="contact" tone="cherry" className="mb-2 sm:mb-3 pt-12 md:pt-20 pb-6">
+      <h2 className="text-[clamp(1.8rem,4.2vw,3rem)] font-bold tracking-[-0.035em] leading-[1.08] text-balance text-brand-paper max-w-[24ch] mb-8 md:mb-10">
+        Chegou até aqui, então bora conversar?
       </h2>
-      <a
-        href="mailto:email@giovana.com"
-        className="inline-block bg-brand-yellow text-text-main px-8 md:px-10 py-3.5 md:py-4 rounded-full font-semibold text-base md:text-lg hover:bg-brand-coral hover:text-brand-cream transition-colors duration-200"
-      >
-        Entre em Contato ↗
-      </a>
 
-      <div className="flex justify-center gap-x-6 gap-y-4 mt-10 md:mt-14 pt-8 md:pt-10 border-t border-white/10 flex-wrap">
-        {footerLinks.map(({ label, href, to }) =>
-          to ? (
-            <Link
-              key={label}
-              to={to}
-              className="text-white/60 text-sm font-medium hover:text-white transition-colors duration-200"
-            >
-              {label}
-            </Link>
-          ) : (
-            <a
-              key={label}
-              href={href}
-              className="text-white/60 text-sm font-medium hover:text-white transition-colors duration-200"
-            >
-              {label}
-            </a>
-          )
-        )}
+      <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+        <a
+          href={`mailto:${EMAIL}`}
+          className="inline-flex items-center gap-2 bg-brand-paper text-brand-cherry px-6 md:px-7 py-3 rounded-full font-semibold text-[0.95rem] hover:bg-brand-lime focus-visible:outline-brand-paper transition-[background-color,transform] duration-200 active:scale-[0.97]"
+        >
+          Entre em Contato
+          <Icon name="arrowUpRight" className="w-[1.1em] h-[1.1em]" strokeWidth="2" />
+        </a>
+        {/* o endereço também em texto: quem não tem cliente de e-mail pode copiar */}
+        <span className="text-base md:text-lg font-semibold [overflow-wrap:anywhere] select-all">
+          {EMAIL}
+        </span>
       </div>
 
-      <p className="mt-8 text-white/35 text-sm">Giovana © 2026</p>
-    </motion.footer>
+      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 mt-12 md:mt-20 pt-5 border-t border-brand-paper/30">
+        <div className="flex flex-wrap gap-x-7">
+          {footerLinks.map(({ label, href, to }) =>
+            to ? (
+              <Link key={label} to={to} className={linkClass}>
+                {label}
+              </Link>
+            ) : (
+              <a key={label} href={href} target="_blank" rel="noreferrer" className={linkClass}>
+                {label}
+              </a>
+            )
+          )}
+        </div>
+        <p className="text-sm">Giovana © 2026</p>
+      </div>
+    </Panel>
   )
 }
