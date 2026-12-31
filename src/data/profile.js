@@ -1,6 +1,6 @@
 export const heroCard = {
   name: 'Giovana Siqueira',
-  role: 'Backend · Cloud',
+  role: 'Backend · Cloud · AWS Certified',
   items: [
     { icon: 'pin', label: 'São Paulo, Brasil' },
     {
@@ -11,7 +11,7 @@ export const heroCard = {
     { icon: 'github', label: 'github.com/giovxna', href: 'https://github.com/giovxna' },
     {
       icon: 'linkedin',
-      label: 'linkedin.com/in/giovana--siqueira',
+      label: 'in/giovana--siqueira',
       href: 'https://www.linkedin.com/in/giovana--siqueira/',
     },
   ],
