@@ -13,9 +13,21 @@ const loadAbout = () => import('./pages/About')
 const loadProjects = () => import('./pages/Projects')
 const loadDetail = () => import('./pages/ProjectDetail')
 
-const About = lazy(loadAbout)
-const Projects = lazy(loadProjects)
-const ProjectDetail = lazy(loadDetail)
+// Uma aba aberta antes de uma publicação pede arquivos que não existem mais e a
+// página ficava em branco. Recarregar busca a versão nova, já no endereço certo.
+// O intervalo evita recarregar sem parar se o problema for a conexão.
+const orReload = (load) => () =>
+  load().catch((error) => {
+    const last = Number(sessionStorage.getItem('reloadedAt'))
+    if (Date.now() - last < 30_000) throw error
+    sessionStorage.setItem('reloadedAt', String(Date.now()))
+    window.location.reload()
+    return new Promise(() => {})
+  })
+
+const About = lazy(orReload(loadAbout))
+const Projects = lazy(orReload(loadProjects))
+const ProjectDetail = lazy(orReload(loadDetail))
 
 /** Reserva altura enquanto a rota lazy chega, para o rodapé não piscar no meio da tela. */
 function RouteFallback() {
