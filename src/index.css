@@ -61,8 +61,25 @@
     *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
+      /* cor, sombra e opacidade continuam aos poucos: cortar tudo deixava o
+         site duro para quem só pediu menos movimento */
+      transition-property:
+        color, background-color, border-color, box-shadow, opacity, background-size !important;
       scroll-behavior: auto !important;
+    }
+
+    /* sem transição, o deslocamento do hover viraria um pulo: fica parado */
+    .btn,
+    .btn:hover,
+    .btn:active {
+      translate: none !important;
+      scale: none !important;
+    }
+
+    a:hover svg,
+    .group:hover [class*='group-hover:'],
+    .group:active [class*='group-active:'] {
+      transform: none !important;
     }
   }
 }
