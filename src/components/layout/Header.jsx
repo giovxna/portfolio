@@ -10,22 +10,24 @@ export default function Header() {
   const toggleRef = useRef(null)
   const navRef = useRef(null)
   const [underline, setUnderline] = useState(null)
+  const [hovered, setHovered] = useState(null)
   const { pathname } = useLocation()
 
-  // Um traço só, que desliza até o link ativo. Medido à mão: o layoutId do
+  // Um traço só, que visita o link sob o mouse e volta para o ativo. Medido à mão: o layoutId do
   // framer-motion soma o scroll da página e errava a posição no header sticky.
   useLayoutEffect(() => {
     const nav = navRef.current
     const measure = () => {
-      const active = nav.querySelector('[aria-current="page"]')
-      setUnderline(active ? { left: active.offsetLeft, width: active.offsetWidth } : null)
+      const target =
+        nav.querySelector(`[href="${hovered}"]`) ?? nav.querySelector('[aria-current="page"]')
+      setUnderline(target ? { left: target.offsetLeft, width: target.offsetWidth } : null)
     }
     measure()
     // refaz a conta quando a fonte carrega ou o menu aparece ao alargar a tela
     const observer = new ResizeObserver(measure)
     observer.observe(nav)
     return () => observer.disconnect()
-  }, [pathname])
+  }, [pathname, hovered])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50)
@@ -47,7 +49,7 @@ export default function Header() {
 
   // o estado ativo não pode ser só cor: ganha peso e um traço embaixo
   const navLinkClass = ({ isActive }) =>
-    `relative text-sm transition-colors duration-500 ${
+    `link relative text-sm ${
       isActive
         ? 'font-semibold text-brand-violet'
         : 'font-medium text-text-light hover:text-text-main'
@@ -63,7 +65,7 @@ export default function Header() {
       <div className="max-w-[1080px] mx-auto px-5 sm:px-6 flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr]">
         <Link
           to="/"
-          className="font-bold tracking-tight text-xl sm:text-[1.4rem] leading-none text-brand-violet md:justify-self-start"
+          className="link logo font-bold tracking-tight text-xl sm:text-[1.4rem] leading-none text-brand-violet md:justify-self-start"
         >
           Giovana.
         </Link>
@@ -71,10 +73,18 @@ export default function Header() {
         <nav
           ref={navRef}
           aria-label="Navegação principal"
+          onMouseLeave={() => setHovered(null)}
           className="relative hidden md:flex gap-8"
         >
           {navLinks.map(({ label, to }) => (
-            <NavLink key={label} to={to} end={to === '/'} className={navLinkClass}>
+            <NavLink
+              key={label}
+              to={to}
+              end={to === '/'}
+              // só mouse: no toque não existe "sair", e o traço ficaria preso
+              onPointerEnter={(event) => event.pointerType === 'mouse' && setHovered(to)}
+              className={navLinkClass}
+            >
               {label}
             </NavLink>
           ))}
@@ -88,9 +98,9 @@ export default function Header() {
         </nav>
 
         <div className="hidden md:block justify-self-end">
-          {/* Link de router, não <a href="/#contact">: a âncora provocava reload
-              completo e o scroll forçado para o topo matava o destino #contact */}
-          <Link to="/#contact" className="btn btn-pill">
+          {/* só o hash: o rodapé está em toda página, então rola até ele sem
+              trocar de rota. Link de router porque o RouteManager cuida do scroll */}
+          <Link to="#contact" className="btn btn-pill">
             Vamos Conversar
           </Link>
         </div>
@@ -102,7 +112,7 @@ export default function Header() {
           aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
-          className="md:hidden -mr-2 w-11 h-11 flex flex-col items-center justify-center gap-[5px]"
+          className="link md:hidden -mr-2 w-11 h-11 flex flex-col items-center justify-center gap-[5px]"
         >
           <span
             className={`block h-[2px] w-6 bg-brand-violet transition-transform duration-[600ms] ease-spring ${
@@ -143,7 +153,7 @@ export default function Header() {
                   end={to === '/'}
                   onClick={() => setMenuOpen(false)}
                   className={({ isActive }) =>
-                    `flex min-h-[44px] items-center text-base transition-colors duration-500 ${
+                    `link flex min-h-[44px] items-center text-base ${
                       isActive ? 'font-semibold text-text-main' : 'font-medium text-text-light'
                     }`
                   }
@@ -152,7 +162,7 @@ export default function Header() {
                 </NavLink>
               ))}
               <Link
-                to="/#contact"
+                to="#contact"
                 onClick={() => setMenuOpen(false)}
                 className="btn btn-pill justify-center mt-3"
               >

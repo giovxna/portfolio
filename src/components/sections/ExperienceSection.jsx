@@ -22,7 +22,7 @@ function ExpItem({ item, defaultOpen }) {
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-controls={panelId}
-        className={`group w-full text-left grid grid-cols-1 md:grid-cols-[180px_1.4fr_1fr] gap-2 md:gap-6 px-3 sm:px-4 py-6 md:py-7 rounded-xl transition-colors duration-500 ${
+        className={`group w-full text-left grid grid-cols-1 md:grid-cols-[180px_1.4fr_1fr] gap-2 md:gap-6 px-3 sm:px-4 py-6 md:py-7 rounded-xl row ${
           open ? 'bg-brand-lilac' : 'hover:bg-brand-lilac'
         }`}
       >

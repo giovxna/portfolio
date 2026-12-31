@@ -64,7 +64,7 @@ function Contacts() {
                 href={href}
                 target={href.startsWith('mailto:') ? undefined : '_blank'}
                 rel="noreferrer"
-                className="min-w-0 py-2 [overflow-wrap:anywhere]"
+                className="link min-w-0 py-2 [overflow-wrap:anywhere]"
               >
                 <span className="link-line">{label}</span>
               </a>
@@ -112,7 +112,7 @@ export default function Hero() {
               Ver Projetos
               <Icon name="arrowRight" className="w-[1.1em] h-[1.1em]" strokeWidth="2" />
             </Link>
-            <Link to="/#contact" className="btn btn-outline">
+            <Link to="#contact" className="btn btn-outline">
               Vamos Conversar
             </Link>
           </motion.div>

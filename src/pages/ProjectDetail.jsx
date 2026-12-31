@@ -44,7 +44,7 @@ export default function ProjectDetail() {
         <motion.div variants={fade} className="mb-8">
           <Link
             to="/projects"
-            className="arrow-left inline-flex items-center gap-2 py-2 text-sm font-semibold text-text-light hover:text-text-main transition-colors duration-500"
+            className="link arrow-left inline-flex items-center gap-2 py-2 text-sm font-semibold text-text-light hover:text-text-main"
           >
             <Icon name="arrowLeft" className="w-4 h-4" />
             Todos os projetos
@@ -85,7 +85,7 @@ export default function ProjectDetail() {
         )}
       </motion.section>
 
-      <div
+      <Reveal
         // aspect-ratio reserva o espaço: a imagem sem dimensão refluía a página toda
         className={`rounded-[28px] md:rounded-[32px] overflow-hidden mb-12 md:mb-16 border border-border bg-brand-lavender ${
           project.mainImage ? 'aspect-[16/9]' : 'aspect-[4/3] md:aspect-[3/1]'
@@ -102,10 +102,10 @@ export default function ProjectDetail() {
         ) : (
           <ProjectCover id={id} fallback={project.imageFallback} />
         )}
-      </div>
+      </Reveal>
 
       <section className="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-10 md:gap-16 mb-12 md:mb-20">
-        <aside>
+        <Reveal as="aside">
           <div className="bg-white rounded-[28px] md:rounded-[32px] p-6 md:p-8 border border-border md:sticky md:top-28">
             {Object.entries(project.info).map(([label, value]) => (
               <div key={label} className="mb-6 last:mb-0">
@@ -114,7 +114,7 @@ export default function ProjectDetail() {
               </div>
             ))}
           </div>
-        </aside>
+        </Reveal>
 
         <article className="space-y-12">
           {project.sections.map((section) => (
@@ -147,8 +147,9 @@ export default function ProjectDetail() {
       {project.gallery?.length > 0 && (
         <section className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12 md:mb-20">
           {project.gallery.map((img, i) => (
-            <div
+            <Reveal
               key={img}
+              order={i % 2}
               className={`rounded-[28px] md:rounded-[32px] overflow-hidden group border border-border aspect-[4/3] bg-brand-lavender ${
                 i === 2 ? 'col-span-1 md:col-span-2' : ''
               }`}
@@ -160,7 +161,7 @@ export default function ProjectDetail() {
                 decoding="async"
                 className="w-full h-full object-cover transition-transform duration-[900ms] ease-smooth group-hover:scale-[1.04]"
               />
-            </div>
+            </Reveal>
           ))}
         </section>
       )}
@@ -171,7 +172,7 @@ export default function ProjectDetail() {
             <SectionTitle>Outros Projetos</SectionTitle>
             <Link
               to="/projects"
-              className="arrow-right link-line is-on inline-flex shrink-0 items-center gap-1.5 py-2 text-sm font-semibold text-text-light hover:text-brand-violet"
+              className="arrow-right link link-line is-on inline-flex shrink-0 items-center gap-1.5 py-2 text-sm font-semibold text-text-light hover:text-brand-violet"
             >
               Ver todos
               <Icon name="arrowRight" className="w-4 h-4" />

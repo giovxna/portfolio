@@ -10,13 +10,15 @@ export default function ProjectsSection() {
     <section id="projects" className="max-w-[1080px] mx-auto px-5 sm:px-6 py-12 md:py-20">
       <div className="flex justify-between items-end gap-4 mb-6 md:mb-8">
         <SectionTitle>Projetos</SectionTitle>
-        <Link
-          to="/projects"
-          className="arrow-right link-line is-on inline-flex shrink-0 items-center gap-1.5 py-2 text-sm font-semibold text-text-light hover:text-brand-violet"
-        >
-          Ver todos
-          <Icon name="arrowRight" className="w-4 h-4" />
-        </Link>
+        <Reveal order={1} y={12} className="shrink-0">
+          <Link
+            to="/projects"
+            className="arrow-right link link-line is-on inline-flex shrink-0 items-center gap-1.5 py-2 text-sm font-semibold text-text-light hover:text-brand-violet"
+          >
+            Ver todos
+            <Icon name="arrowRight" className="w-4 h-4" />
+          </Link>
+        </Reveal>
       </div>
 
       {/* o primeiro ocupa a largura toda; os outros dividem a linha de baixo */}

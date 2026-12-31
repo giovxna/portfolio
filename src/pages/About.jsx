@@ -99,7 +99,7 @@ export default function About() {
             </Reveal>
             <Reveal as="p" y={14}>
               Fora do trabalho, faço{' '}
-              <Link to="/projects" className="link-line is-on text-brand-violet font-semibold">
+              <Link to="/projects" className="link link-line is-on text-brand-violet font-semibold">
                 projetos pessoais
               </Link>{' '}
               para testar ideias novas e resolver problemas de outras pessoas. O resto do tempo vai

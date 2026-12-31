@@ -24,6 +24,7 @@ export default function RouteManager() {
   const { pathname, hash, key } = useLocation()
   const navigationType = useNavigationType()
   const isFirstRender = useRef(true)
+  const lastPath = useRef(pathname)
 
   // assume o controle da restauração: senão o navegador briga com a gente
   useEffect(() => {
@@ -51,6 +52,8 @@ export default function RouteManager() {
   useEffect(() => {
     // 'instant' em troca de página: deslizar até o topo competia com a entrada
     const jumpTo = (top) => window.scrollTo({ top, behavior: 'instant' })
+    const samePage = lastPath.current === pathname
+    lastPath.current = pathname
     let frame
 
     // POP = voltar/avançar: restaura onde a pessoa estava.
@@ -81,7 +84,9 @@ export default function RouteManager() {
       }
     }
 
-    jumpTo(0)
+    // clicou na página em que já está: desliza, em vez de pular (o CSS decide)
+    if (samePage) window.scrollTo({ top: 0 })
+    else jumpTo(0)
   }, [key, hash, pathname, navigationType])
 
   // Move o foco para o conteúdo principal a cada navegação, menos no primeiro

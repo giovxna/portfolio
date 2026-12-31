@@ -15,6 +15,13 @@
     }
   }
 
+  a,
+  button {
+    /* sem o flash cinza do celular: quem responde ao toque é a animação */
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
   body {
     -webkit-font-smoothing: antialiased;
     /* clip em vez de hidden: contém overflow sem criar contexto de scroll,
@@ -71,7 +78,10 @@
     /* sem transição, o deslocamento do hover viraria um pulo: fica parado */
     .btn,
     .btn:hover,
-    .btn:active {
+    .btn:active,
+    .link:hover,
+    .link:active,
+    .row:active {
       translate: none !important;
       scale: none !important;
     }
@@ -90,6 +100,7 @@
      inline do framer-motion não anula nenhum dos dois. */
   .btn {
     --spring: cubic-bezier(0.3, 1.35, 0.5, 1);
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
@@ -103,6 +114,15 @@
       box-shadow 0.6s ease,
       background-color 0.5s ease,
       color 0.5s ease;
+  }
+
+  /* área invisível embaixo: o botão sobe no hover e, sem ela, escapava do
+     mouse que estava na borda e ficava subindo e descendo */
+  .btn::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 -6px;
+    border-radius: inherit;
   }
 
   .btn-pill {
@@ -154,6 +174,33 @@
     transition-duration: 0.6s, 0.25s, 0.6s, 0.5s, 0.5s;
   }
 
+  /* Link de texto, logo e menu: mesma resposta ao clique dos botões */
+  .link {
+    transition:
+      color 0.5s ease,
+      opacity 0.4s ease,
+      background-size 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      scale 0.6s cubic-bezier(0.3, 1.35, 0.5, 1);
+  }
+
+  .link:active {
+    opacity: 0.6;
+    scale: 0.96;
+    transition-duration: 0.5s, 0.15s, 0.6s, 0.2s;
+  }
+
+  /* linha clicável larga: encolhe bem menos que um botão */
+  .row {
+    transition:
+      background-color 0.5s ease,
+      scale 0.6s cubic-bezier(0.3, 1.35, 0.5, 1);
+  }
+
+  .row:active {
+    scale: 0.985;
+    transition-duration: 0.5s, 0.2s;
+  }
+
   /* a seta anda para onde aponta: indica o destino antes do clique */
   .btn svg,
   .arrow-right svg,
@@ -166,6 +213,9 @@
   .link-line {
     background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 2px;
     padding-bottom: 2px;
+  }
+
+  .link-line:not(.link) {
     transition:
       background-size 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94),
       color 0.5s ease;
@@ -190,6 +240,10 @@
 
     .arrow-up:hover svg {
       transform: translate(2px, -2px);
+    }
+
+    .logo:hover {
+      scale: 1.05;
     }
 
     a:hover .link-line {

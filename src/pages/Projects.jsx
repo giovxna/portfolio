@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { allProjects, projectDetails } from '../data/projects'
 import Panel from '../components/ui/Panel'
 import ProjectCard from '../components/ui/ProjectCard'
@@ -16,8 +16,6 @@ const showcase = [
 
 /** Decorativa: os mesmos projetos aparecem na lista, com título e link. */
 function Showcase() {
-  const menosMovimento = useReducedMotion()
-
   return (
     <motion.div
       className="relative h-52 sm:h-72 w-full max-w-[520px] mx-auto"
@@ -36,13 +34,13 @@ function Showcase() {
             duration: 1.3,
             bounce: 0.15,
             delay: 0.15,
-            // sem isto, a capa esperava 0,15s para descer quando o mouse saía
-            y: { type: 'spring', duration: 0.8, bounce: 0.25 },
           }}
-          whileHover={menosMovimento ? undefined : { y: -10 }}
-          className={`absolute w-[40%] aspect-square rounded-[24px] overflow-hidden border-4 border-brand-paper shadow-[0_10px_30px_rgba(33,21,79,0.18)] ${className}`}
+          className={`group absolute w-[40%] aspect-square ${className}`}
         >
-          <ProjectCover id={id} />
+          {/* quem sobe é a capa, não a área do mouse: senão ela fugia pela borda */}
+          <div className="h-full rounded-[24px] overflow-hidden border-4 border-brand-paper shadow-[0_10px_30px_rgba(33,21,79,0.18)] transition-transform duration-700 ease-spring group-hover:-translate-y-2.5">
+            <ProjectCover id={id} />
+          </div>
         </motion.div>
       ))}
     </motion.div>

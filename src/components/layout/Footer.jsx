@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { footerLinks } from '../../data/navigation'
 import Icon from '../ui/Icon'
 import Panel from '../ui/Panel'
@@ -6,11 +6,21 @@ import Reveal from '../ui/Reveal'
 
 const EMAIL = 'siqueira.giiovana@gmail.com'
 
-const linkClass = 'flex min-h-[44px] items-center font-semibold focus-visible:outline-brand-paper'
+const linkClass =
+  'link flex min-h-[44px] items-center font-semibold focus-visible:outline-brand-paper'
 
 export default function Footer() {
+  const { pathname } = useLocation()
+
   return (
-    <Panel as="footer" id="contact" tone="violet" className="mb-2 sm:mb-3 pt-12 md:pt-20 pb-6">
+    // key: o rodapé não sai da tela entre as páginas, e a entrada só tocava na primeira
+    <Panel
+      key={pathname}
+      as="footer"
+      id="contact"
+      tone="violet"
+      className="mb-2 sm:mb-3 pt-12 md:pt-20 pb-6"
+    >
       <Reveal
         as="h2"
         className="text-[clamp(1.8rem,4.2vw,3rem)] font-bold tracking-[-0.035em] leading-[1.08] text-balance text-brand-paper max-w-[24ch] mb-8 md:mb-10"
@@ -32,7 +42,11 @@ export default function Footer() {
         </span>
       </Reveal>
 
-      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 mt-12 md:mt-20 pt-5 border-t border-brand-paper/30">
+      <Reveal
+        order={2}
+        y={12}
+        className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 mt-12 md:mt-20 pt-5 border-t border-brand-paper/30"
+      >
         <div className="flex flex-wrap gap-x-7">
           {footerLinks.map(({ label, href, to }) =>
             to ? (
@@ -47,7 +61,7 @@ export default function Footer() {
           )}
         </div>
         <p className="text-sm">Giovana © 2026</p>
-      </div>
+      </Reveal>
     </Panel>
   )
 }

@@ -32,7 +32,7 @@ export default function ProjectCard({
     >
       {/* as capas são 16:9 e têm texto: no celular mantêm a proporção para não cortar */}
       <div
-        className={`rounded-[28px] md:rounded-[32px] overflow-hidden ${imageHeight} ${project.image ? 'max-md:h-auto max-md:aspect-video' : ''} mb-5 bg-brand-lavender flex-shrink-0 transition-transform duration-700 ease-spring group-hover:-translate-y-2 group-active:scale-[0.985]`}
+        className={`rounded-[28px] md:rounded-[32px] overflow-hidden ${imageHeight} ${project.image ? 'max-md:h-auto max-md:aspect-video' : ''} mb-5 bg-brand-lavender flex-shrink-0 transition-transform duration-700 ease-spring group-hover:-translate-y-2 group-active:scale-[0.97] group-active:duration-200`}
       >
         {project.image ? (
           <img
