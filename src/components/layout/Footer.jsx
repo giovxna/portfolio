@@ -60,7 +60,7 @@ export default function Footer() {
             )
           )}
         </div>
-        <p className="text-sm">Giovana © 2026</p>
+        <p className="text-sm">Giovana © {new Date().getFullYear()}</p>
       </Reveal>
     </Panel>
   )
